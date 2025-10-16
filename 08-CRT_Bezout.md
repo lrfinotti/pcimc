@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # The Chinese Remainder Theorem and Generalized Bezout's Lemma
@@ -20,6 +20,7 @@ In this chapter we introduce two mathematical tools to help speed up the computa
 
 +++
 
+(sec-crt)=
 ## The Chinese Remainder Theorem
 
 In some cases we have algorithms even faster than Shank's Baby-Step/Giant-Step in computing discrete logs.  These depend on $N$ (the order of $g$) *not being prime*, which is one of the reasons we should always use elements of prime order with Diffie-Hellman key exchange and ElGamal cryptosystem.  Here is, roughly, how these methods work: we compute the prime factorization
@@ -66,8 +67,8 @@ We start with the case when $k = 2$.  So, we want to find $x$ such that
 Using the {prf:ref}`Extended Euclidean Algorithm <al-eea>` we find $u$ and $v$ integers such that $1 = \gcd(m_1, m_2) = um_1 + vm_2$.  Note that this means that:
 ```{math}
 \begin{align*}
-vm_2 &= 1 - um_1 \equiv 1 - u \cdot 0 \cdot 0 = 1 \pmod{m_1}, \\
-um_1 &= 1 - vm_2 \equiv 1 - v \cdot 0 \cdot 0 = 1 \pmod{m_2},
+vm_2 &= 1 - um_1 \equiv 1 - u \cdot 0 = 1 \pmod{m_1}, \\
+um_1 &= 1 - vm_2 \equiv 1 - v \cdot 0 = 1 \pmod{m_2},
 \end{align*}
 ```
 i.e.,
@@ -95,7 +96,7 @@ i.e.,
 ```
 and so $x_0$ is a solution to the system [](#eq-crt-2).
 
-Also, clearly, if $x_1 \equiv x_0 \pmod{m}$, where $m = m_1m_2$, i.e., $x = x_0 + tm$ for some integer $t$, then
+Also, clearly, if $x_1 \equiv x_0 \pmod{m}$, where $m = m_1m_2$, i.e., $x_1 = x_0 + tm$ for some integer $t$, then
 ```{math}
 \begin{align*}
   x_1 \equiv x_0 + tm_1m_2 \equiv x_0 + 0 = x_0 \equiv a_1\pmod{m_1}, \\

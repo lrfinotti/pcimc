@@ -5,13 +5,14 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  display_name: SageMath 10.5
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
+  name: sage-10.7
 ---
 
+(ch:improve_dl)=
 # Improvements on Computations of Discrete Logs
 
 +++
@@ -74,7 +75,7 @@ So, suppose that $g \in \mathbb{F}_p^{\times}$ with $|g| = q^e$ for some prime $
 x = d_0 + d_1 q + d_2 q^2 + \cdots + d_{e-1} q^{e-1}, \quad d_i \in \{ 0, 1, \ldots, q-1 \} .
 ```
 
-Let's find the first digit $d_0$.  Since $h^x = g$, we start by raising both sides to the power $q^{e-1}$:
+Let's find the first digit $d_0$.  Since $g^x = h$, we start by raising both sides to the power $q^{e-1}$:
 ```{math}
 :label: eq-dl1
 

@@ -5,15 +5,438 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 (ch-powers)=
 # Powers in $\mathbb{Z}/m\mathbb{Z}$
+
++++
+
+## Bases and Binary Numbers
+
++++
+
+We work with numbers with *decimal notation* (or, equivalently, in *base $10$*).  This means that we have ten *digits*, $0$ to $9$, and when we run out of digits (i.e., we have a number larger than ten) we add another digit "in front".  Let's express this idea in a more mathematical way.
+
+Remember that
+```{math}
+\begin{align*}
+10^0 &= 1 \\
+10^1 &= 10 \\
+10^2 &= 100 \\
+10^3 &= 1{,}000 \\
+&\;\;\vdots \\
+10^n &= 1\underbrace{000\ldots 000}_{\text{$n$ zeros}}
+\end{align*}
+```
+
+This allows to write, say, the number $9{,}217$ as
+```{math}
+\begin{align*}
+9{,}217 &= 9{,}000 + 200 + 10 + 7\\
+&= 9 \cdot 10^3 + 2 \cdot 10^2 + 1 \cdot 10 + 7 \cdot 10^0.
+\end{align*}
+```
+
+So, we can write any number as a sum of powers of $10$ times a digit in $\{0, 1, 2, \ldots , 9\}$.  In practice, *counting from the right*, we multiply the $k$-th digit by $10^{k-1}$ and then add all this products to get the number.  For example:
+```{math}
+\begin{align*}
+81 &= 8 \cdot 10 + 1 \cdot 10^0, \\
+107 &= 1 \cdot 10^2 + 0 \cdot 10 + 7 \cdot 10^0, \\
+3{,}445 &= 3 \cdot 10^3 + 4 \cdot 10^2 + 4 \cdot 10 + 5 \cdot 10^0.
+\end{align*}
+```
+
++++
+
+Now, let's say that, for some reason, we want to only use $8$ digits: $\{0, 1, 2, \ldots, 7\}$, for instance, because we might have only $8$ fingers to count on, instead of $10$.  So, the digits $8$ and $9$ *do not exist* for us.  How would we write numbers, then?  Well, we follow the same idea: when we run out of digits, we start adding digits in front!
+
+The problem is that then, our number $9$ would be represented as $10$, since when counting it would go:
+```{math}
+0, 1, 2, 3, 4, 5, 6, 7, {\color{red} 10}, 11, 12, 13, 14, 15, 16, 17, {\color{red} 20}, 21 \ldots
+```
+
+To make this a little less confusing, let's use a subscript of $8$, as in $10_8$, when we mean that we are using eight digits, on *in base $8$*.  (This representation is also called *octal*.)  So, that is to say that
+```{math}
+10_8 = 8, \qquad 11_8 = 9, \qquad 12_8 = 10, \qquad \cdots
+```
+
+Mathematically, this is very similar to numbers base $10$, but now we use powers of $8$, our new *base*.  So,
+```{math}
+\begin{align*}
+7_8 &= 7 \cdot 8^0 = 7,\\
+10_8 &= 1 \cdot 8^1 + 0 \cdot 8^0 = 8, \\
+215_8 &= 2 \cdot 8^2 + 1 \cdot 8 + 5 = 141, \\
+1{,}046_8 &= 1 \cdot 8^3 + 0 \cdot 8^2 + 4 \cdot 8 + 6 \cdot 8^0  = 550.
+\end{align*}
+```
+
++++
+
+You might have heard that computers use [*binary numbers*](https://en.wikipedia.org/wiki/Binary_number), meaning, numbers in *base $2$*.  Therefore, we use only two digits, $0$ and $1$.  The reason is due to how computers work.  Very roughly speaking, primitive computers involved a series of switches, which could be either on, represented by $1$, or off, represented by $0$:
+
+```{figure} ./images/switch.jpg
+:alt: switch
+:align: center
+:width: 200px
+:name: switch
+
+Power switch
+```
+
+So, if you have, say, $5$ switches, you can give on/off instructions to them with a sequence of $5$ zeros and ones, from $00000_2$ (all off) to $11111_2$ (all on), so, a number between $0$ and $1 \cdot 2^4 + 1 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 1 \cdot 2^0 = 31$.  Each individual digit is called a *bit*.
+
+Sometimes in computer science we use [*hexadecimal numbers*](https://en.wikipedia.org/wiki/Hexadecimal), meaning numbers in base $16$.  So, we need $16$ digits.  Since we only have $10$, we add letters for the next six:
+```{math}
+\begin{align*}
+A &= 10, & B &= 11, & C &= 12, \\
+D &= 13, & E &= 14, & F &= 15.
+\end{align*}
+```
+
+Hence, for instance:
+```{math}
+A3D7_{16} = 10 \cdot 16^3 + 3 \cdot 16^2 + 13 \cdot 16 + 7 \cdot 16^0 = 41{,}943.
+```
+The advantage is that now each digit corresponds to $4$ bits.
+
++++
+
+### Converting Bases
+
++++
+
+It should be clear by now how we can convert a number in some base to base $10$.  But how about the opposite way?
+
+:::{prf:algorithm} Base Change
+:label: al-base
+
+
+To convert a positive integer $n$ from base $10$ to base $b$, we perform a series of long divisions by $b$: while the quotient $q_i$ is not zero, we do:
+```{math}
+\begin{align*}
+n &= b \cdot q_0 + r_0, \\
+q_0 &= b \cdot q_1 + r_1, \\
+q_1 &= b \cdot q_2 + r_2, \\
+&\;\; \vdots \\
+q_{k-1} &= b \cdot q_k + r_k, \\
+q_k &= b \cdot 0 + r_{k+1}.
+\end{align*}
+```
+Then, we have that
+```{math}
+n = r_{k+1} \cdot b^{k+1} + r_k \cdot b^k + \cdots + r_2 \cdot b^2 + r_1 \cdot b + r_0 \cdot b^0,
+```
+i.e.,
+```{math}
+n = (r_{k+1}r_k\cdots r_2r_1r_0)_b.
+```
+:::
+
+
+:::{note}
+
+Note that the first remainder is the *last* digit!
+:::
+
+Let's show it in action.  We've seen that $1{,}046_8 = 550$.  So, let's double check it by converting $550$ to base $8$.
+
+We divide our number by $8$:
+
+```{code-cell} ipython3
+divmod(550, 8)  # divmod gives the quotient and remainder, in that order
+```
+
+The remainder is $6$, so our representation in base $8$ ends with $\boxed{6}$!  So now, we take the quotient and divide by $8$:
+
+```{code-cell} ipython3
+divmod(68, 8)
+```
+
+The second to the last digit is then $\boxed{4}$.  Since the quotient is not $0$ (it's $8$), we keep dividing, i.e., we divide the last quotient by $8$:
+
+```{code-cell} ipython3
+divmod(8, 8)
+```
+
+We get a remainder of $0$, so the next digit (to the left) is $\boxed{0}$.  The quotient is $1$, not zero, so we continue:
+
+```{code-cell} ipython3
+divmod(1, 8)
+```
+
+Now the quotient is $0$, so we are done, and the first digit (or last, from right to left) is $\boxed{1}$.
+
+So, indeed, the digits from left to right were $550 = 1{,}046_8$.
+
++++
+
+:::{admonition} Homework
+:class: note
+
+Again, you will implement this algorithm in your [homework](#sec-hw2).
+:::
+
+But, as usual, Sage can do it for us using the method `.digits`:
+
+```{code-cell} ipython3
+550.digits(base=8)
+```
+
+Note that the digits are given left to right, as you can see.
+
+If the base is greater than $10$, it gives the corresponding *numbers*, not really digits.  For example, we've see that $A3D7_{16} = 41{,}943$ (where $A=10$ and $D=13$):
+
+```{code-cell} ipython3
+41943.digits(base=16)
+```
+
+We can specify the digits using the optional argument `digits`:
+
+```{code-cell} ipython3
+41943.digits(base=16, digits="0123456789ABCDEF")
+```
+
+For base $2$, we can also use the `.bits` method:
+
+```{code-cell} ipython3
+41943.bits()
+```
+
+```{code-cell} ipython3
+41943.digits(base=2)
+```
+
+(fast_powering)=
+## Fast Powering
+
++++
+
+As we will soon see, many encryption methods will rely on computations of very large powers, so it is important that we have an efficient way to compute them.
+
+The naive way to compute $g^N$ is to perform $N-1$ products:
+```{math}
+\begin{align*}
+g^2 &= g \cdot g \\
+g^3 &= g^2 \cdot g \\
+g^4 &= g^3 \cdot g \\
+&\;\; \vdots \\
+g^N &= g^{N-1} \cdot g.
+\end{align*}
+```
+
+But there is a much more efficient way:
+
+:::{prf:algorithm} Fast Powering Algorithm (Successive Squaring)
+:label: al-fast_power
+
+
+To compute $g^N$, where $g$ is in $\mathbb{Z}/m\mathbb{Z}$:
+
+1) Write $N$ in base $2$, i.e.,
+   ```{math}
+   N = N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots N_r \cdot 2^r
+   ```
+   with $N_i \in \{0, 1\}$.  (Note that $r = \lfloor \log_2(N) \rfloor$, where $\lfloor x \rfloor$ is just rounding down $x$ to the largest integer less than or equal to $x$, the so called [*floor function*](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions).)
+2) Compute the powers:
+    ```{math}
+    \begin{align*}
+        a_0 &\equiv g && \pmod{m} \\
+        a_1 &\equiv a_0^2 \equiv g^2 && \pmod{m} \\
+        a_2 &\equiv a_1^2 \equiv g^{2^2} &&\pmod{m} \\
+        a_3 &\equiv a_2^2 \equiv g^ {2^3} &&\pmod{m} \\
+       &\;\;\vdots \\
+       a_r &\equiv a_{r-1}^2 \equiv g^{2^r} &&\pmod{m}
+       \end{align*}
+    ```
+   *reducing modulo $m$ at every step!*  (Note that this gives a total of $r$ products, one for each squaring.)
+3) Now, using {prf:ref}`properties of powers <pr-exp>`, we have
+```{math}
+\begin{align*}
+    g^N &= g^{N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots N_r \cdot 2^r} \\
+    &= g^{N_0} \cdot (g^2)^{N_1} \cdot (g^{2^2})^{N_2} \cdots (g^{2^r})^{N_r} \\
+    &= a_0^{N_0} \cdot a_1^{N_1} \cdot a_2^{N_2} \cdots a_r^{N_r}.
+   \end{align*}
+```
+
+Note that the powers of $N_i$ do not require extra products, since if $N_i$ is $0$, the factor $a^{N_i} = 1$ and can be simply skipped, and if $N_i=1$, then $a_i^{N_i} = a_i$.  Hence, this last step requires *at most* another $r$ products.
+:::
+
+Therefore, with this method, we can compute $g^N$ in at most $2 r = 2 \cdot \lfloor \log_2(N) \rfloor$ products.
+
+```{warning}
+In the second step above, it is *very* important the we compute $g^{{2^k}}$ by squaring the previously computer $g^{2^{k-1}}$ (as I do below), and not directly, as in `g^(2^k)`.
+```
+
+How does it compare to the previous naive method, that required $N-1$ products?
+
+```{code-cell} ipython3
+N = 10^6
+2 * floor(log(N, base=2))
+```
+
+So, for $N$ equal to one million, we go from $999{,}999$ products to only $21$!  That's a *huge* improvement!
+
+Let's do a concrete example, with the help from Sage.
+
++++
+
+```{prf:example}
+Compute $11^{156}$ in $\mathbb{Z}/1237\mathbb{Z}$.
+```
+
++++
+
+First, we compute $156$ in base 2:
+
+```{code-cell} ipython3
+digits_base_2 = 156.digits(base=2)
+digits_base_2
+```
+
+The length is:
+
+```{code-cell} ipython3
+len(digits_base_2)
+```
+
+Now, we could create a list with the powers of $11$ modulo $1237$, but this can take some memory.  So, we will do one step at a time.  We initialize a variable `res` to keep the result (the final power) as $1$ and a variable `a` as $g$, or $11$ in our case.  Our computations will be *much* faster if we make `g = Mod(11, 1237)`, as Sage then will automatically (and efficiently) reduce the result of each squaring modulo $1237$:
+
+```{code-cell} ipython3
+res = 1
+a = Mod(11, 1237)
+```
+
+Now, at each step we look at the correspond binary digit:
+
+* if the digit is $1$, we replace `res` by its product with `a`;
+* if the digit is $0$, we do not change `res`.
+
+Then, we replace `a` by `a^2`.
+
+So, let's look at our first binary digit, remembering that Sage starts at index $0$:
+
+```{code-cell} ipython3
+digits_base_2[0]
+```
+
+Since it's zero, we only square `a`:
+
+```{code-cell} ipython3
+a ^= 2  # same as a = a^2
+```
+
+Next digit:
+
+```{code-cell} ipython3
+digits_base_2[1]
+```
+
+Also zero, so we just square `a` again:
+
+```{code-cell} ipython3
+a ^= 2  # same as a = a^2
+```
+
+Next:
+
+```{code-cell} ipython3
+digits_base_2[2]
+```
+
+Now the digit is $1$, so we do two steps:
+
+```{code-cell} ipython3
+res *= a  # same as res = res * a
+a ^= 2
+```
+
+Next digit:
+
+```{code-cell} ipython3
+digits_base_2[3]
+```
+
+One again:
+
+```{code-cell} ipython3
+res *= a
+a ^= 2
+```
+
+Next:
+
+```{code-cell} ipython3
+digits_base_2[4]
+```
+
+Two steps:
+
+```{code-cell} ipython3
+res *= a
+a ^= 2
+```
+
+Next:
+
+```{code-cell} ipython3
+digits_base_2[5]
+```
+
+Since the digit is now $0$, we only square `a`:
+
+```{code-cell} ipython3
+a ^= 2
+```
+
+Continue:
+
+```{code-cell} ipython3
+digits_base_2[6]
+```
+
+Square ony again:
+
+```{code-cell} ipython3
+a ^= 2
+```
+
+Next:
+
+```{code-cell} ipython3
+digits_base_2[7]
+```
+
+Now, in principle we need two steps, since the digit is $1$, but since it is the last digit, there is no need to square, only update `res`:
+
+```{code-cell} ipython3
+res *= a
+```
+
+Now, `res` should contain our power:
+
+```{code-cell} ipython3
+res
+```
+
+We can check with Sage:
+
+```{code-cell} ipython3
+Mod(11, 1237)^156
+```
+
+Note that we only had $11$ products (instead of $155$!) and we kept the numbers we are multiplying relatively small since we reduced the result modulo $1237$ at each step!
+
+:::{admonition} Homework
+:class: note
+
+As you might expect, you will implement this algorithm in your [homework](#sec-hw2).  Hopefully the steps above give you an idea on how to use a loop (and some if clauses) to automate the process.
+:::
 
 +++
 
@@ -528,418 +951,3 @@ for i in [1, 3, 5, 7]:
 ```
 
 So, no element of order $4$.
-
-+++
-
-## Bases and Binary Numbers
-
-+++
-
-We work with numbers with *decimal notation* (or, equivalently, in *base $10$*).  This means that we have ten *digits*, $0$ to $9$, and when we run out of digits (i.e., we have a number larger than ten) we add another digit "in front".  Let's express this idea in a more mathematical way.
-
-Remember that
-```{math}
-\begin{align*}
-10^0 &= 1 \\
-10^1 &= 10 \\
-10^2 &= 100 \\
-10^3 &= 1{,}000 \\
-&\;\;\vdots \\
-10^n &= 1\underbrace{000\ldots 000}_{\text{$n$ zeros}}
-\end{align*}
-```
-
-This allows to write, say, the number $9{,}217$ as
-```{math}
-\begin{align*}
-9{,}217 &= 9{,}000 + 200 + 10 + 7\\
-&= 9 \cdot 10^3 + 2 \cdot 10^2 + 1 \cdot 10 + 9 \cdot 10^0.
-\end{align*}
-```
-
-So, we can write any number as a sum of powers of $10$ times a digit in $\{0, 1, 2, \ldots , 9\}$.  In practice, *counting from the right*, we multiply the $k$-th digit by $10^{k-1}$ and then add all this products to get the number.  For example:
-```{math}
-\begin{align*}
-81 &= 8 \cdot 10 + 1 \cdot 10^0, \\
-107 &= 1 \cdot 10^2 + 0 \cdot 10 + 7 \cdot 10^0, \\
-3{,}445 &= 3 \cdot 10^3 + 4 \cdot 10^2 + 4 \cdot 10 + 5 \cdot 10^0.
-\end{align*}
-```
-
-+++
-
-Now, let's say that, for some reason, we want to only use $8$ digits: $\{0, 1, 2, \ldots, 7\}$, for instance, because we might have only $8$ fingers to count on, instead of $10$.  So, the digits $8$ and $9$ *do not exist* for us.  How would we write numbers, then?  Well, we follow the same idea: when we run out of digits, we start adding digits in front!
-
-The problem is that then, our number $9$ would be represented as $10$, since when counting it would go:
-```{math}
-0, 1, 2, 3, 4, 5, 6, 7, {\color{red} 10}, 11, 12, 13, 14, 15, 16, 17, {\color{red} 20}, 21 \ldots
-```
-
-To make this a little less confusing, let's use a subscript of $8$, as in $10_8$, when we mean that we are using eight digits, on *in base $8$*.  (This representation is also called *octal*.)  So, that is to say that
-```{math}
-10_8 = 8, \qquad 11_8 = 9, \qquad 12_8 = 10, \qquad \cdots
-```
-
-Mathematically, this is very similar to numbers base $10$, but now we use powers of $8$, our new *base*.  So,
-```{math}
-\begin{align*}
-7_8 &= 7 \cdot 8^0 = 7,\\
-10_8 &= 1 \cdot 8^1 + 0 \cdot 8^0 = 8, \\
-215_8 &= 2 \cdot 8^2 + 1 \cdot 8 + 5 = 141, \\
-1{,}046_8 &= 1 \cdot 8^3 + 0 \cdot 8^2 + 4 \cdot 8 + 6 \cdot 8^0  = 550.
-\end{align*}
-```
-
-+++
-
-You might have heard that computers use [*binary numbers*](https://en.wikipedia.org/wiki/Binary_number), meaning, numbers in *base $2$*.  Therefore, we use only two digits, $0$ and $1$.  The reason is due to how computers work.  Very roughly speaking, primitive computers involved a series of switches, which could be either on, represented by $1$, or off, represented by $0$:
-
-```{figure} ./images/switch.jpg
-:alt: switch
-:align: center
-:width: 200px
-:name: switch
-
-Power switch
-```
-
-So, if you have, say, $5$ switches, you can give on/off instructions to them with a sequence of $5$ zeros and ones, from $00000_2$ (all off) to $11111_2$ (all on), so, a number between $0$ and $1 \cdot 2^4 + 1 \cdot 2^3 + 1 \cdot 2^2 + 1 \cdot 2 + 1 \cdot 2^0 = 31$.  Each individual digit is called a *bit*.
-
-Sometimes in computer science we use [*hexadecimal numbers*](https://en.wikipedia.org/wiki/Hexadecimal), meaning numbers in base $16$.  So, we need $16$ digits.  Since we only have $10$, we add letters for the next six:
-```{math}
-\begin{align*}
-A &= 10, & B &= 11, & C &= 12, \\
-D &= 13, & E &= 14, & F &= 15.
-\end{align*}
-```
-
-Hence, for instance:
-```{math}
-A3D7_{16} = 10 \cdot 16^3 + 3 \cdot 16^2 + 13 \cdot 16 + 7 \cdot 16^0 = 41{,}943.
-```
-The advantage is that now each digit corresponds to $4$ bits.
-
-+++
-
-### Converting Bases
-
-+++
-
-It should be clear by now how we can convert a number in some base to base $10$.  But how about the opposite way?
-
-:::{prf:algorithm} Base Change
-:label: al-base
-
-
-To convert a positive integer $n$ from base $10$ to base $b$, we perform a series of long divisions by $b$: while the quotient $q_i$ is not zero, we do:
-```{math}
-\begin{align*}
-n &= b \cdot q_0 + r_0, \\
-q_0 &= b \cdot q_1 + r_1, \\
-q_1 &= b \cdot q_2 + r_2, \\
-&\;\; \vdots \\
-q_{k-1} &= b \cdot q_k + r_k, \\
-q_k &= b \cdot 0 + r_{k+1}.
-\end{align*}
-```
-Then, we have that
-```{math}
-n = r_{k+1} \cdot b^{k+1} + r_k \cdot b^k + \cdots + r_2 \cdot b^2 + r_1 \cdot b + r_0 \cdot b^0,
-```
-i.e.,
-```{math}
-n = (r_{k+1}r_k\cdots r_2r_1r_0)_b.
-```
-:::
-
-
-:::{note}
-
-Note that the first remainder is the *last* digit!
-:::
-
-Let's show it in action.  We've seen that $1{,}046_8 = 550$.  So, let's double check it by converting $550$ to base $8$.
-
-We divide our number by $8$:
-
-```{code-cell} ipython3
-divmod(550, 8)  # divmod gives the quotient and remainder, in that order
-```
-
-The remainder is $6$, so our representation in base $8$ ends with $\boxed{6}$!  So now, we take the quotient and divide by $8$:
-
-```{code-cell} ipython3
-divmod(68, 8)
-```
-
-The second to the last digit is then $\boxed{4}$.  Since the quotient is not $0$ (it's $8$), we keep dividing, i.e., we divide the last quotient by $8$""
-
-```{code-cell} ipython3
-divmod(8, 8)
-```
-
-We get a remainder of $0$, so the next digit (to the left) is $\boxed{0}$.  The quotient is $1$, not zero, so we continue:
-
-```{code-cell} ipython3
-divmod(1, 8)
-```
-
-Now the quotient is $0$, so we are done, and the first digit (or last, from right to left) is $\boxed{1}$.
-
-So, indeed, the digits from left to right were $550 = 1{,}046_8$.
-
-+++
-
-:::{admonition} Homework
-:class: note
-
-Again, you will implement this algorithm in your [homework](#sec-hw2).
-:::
-
-But, as usual, Sage can do it for us using the method `.digits`:
-
-```{code-cell} ipython3
-550.digits(base=8)
-```
-
-Note that the digits are given left to right, as you can see.
-
-If the base is greater than $10$, it gives the corresponding *numbers*, not really digits.  For example, we've see that $A3D7_{16} = 41{,}943$ (where $A=10$ and $D=13$):
-
-```{code-cell} ipython3
-41943.digits(base=16)
-```
-
-We can specify the digits using the optional argument `digits`:
-
-```{code-cell} ipython3
-41943.digits(base=16, digits="0123456789ABCDEF")
-```
-
-For base $2$, we can also use the `.bits` method:
-
-```{code-cell} ipython3
-41943.bits()
-```
-
-```{code-cell} ipython3
-41943.digits(base=2)
-```
-
-(fast_powering)=
-## Fast Powering
-
-+++
-
-As we will soon see, many encryption methods will rely on computations of very large powers, so it is important that we have an efficient way to compute them.
-
-The naive way to compute $g^N$ is to perform $N-1$ products:
-```{math}
-\begin{align*}
-g^2 &= g \cdot g \\
-g^3 &= g^2 \cdot g \\
-g^4 &= g^3 \cdot g \\
-&\;\; \vdots \\
-g^N &= g^{N-1} \cdot g.
-\end{align*}
-```
-
-But there is a much more efficient way:
-
-:::{prf:algorithm} Fast Powering Algorithm (Successive Squaring)
-:label: al-fast_power
-
-
-To compute $g^N$, where $g$ is in $\mathbb{Z}/m\mathbb{Z}$:
-
-1) Write $N$ in base $2$, i.e.,
-   ```{math}
-   N = N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots N_r \cdot 2^r
-   ```
-   with $N_i \in \{0, 1\}$.  (Note that $r = \lfloor \log_2(N) \rfloor$, where $\lfloor x \rfloor$ is just rounding down $x$ to the largest integer less than or equal to $x$, the so called [*floor function*](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions).)
-2) Compute the powers:
-    ```{math}
-    \begin{align*}
-        a_0 &\equiv g && \pmod{m} \\
-        a_1 &\equiv a_0^2 \equiv g^2 && \pmod{m} \\
-        a_2 &\equiv a_1^2 \equiv g^{2^2} &&\pmod{m} \\
-        a_3 &\equiv a_2^2 \equiv g^ {2^3} &&\pmod{m} \\
-       &\;\;\vdots \\
-       a_r &\equiv a_{r-1}^2 \equiv g^{2^r} &&\pmod{m}
-       \end{align*}
-    ```
-   *reducing modulo $m$ at every step!*  (Note that this gives a total of $r$ products, one for each squaring.)
-3) Now, using {prf:ref}`properties of powers <pr-exp>`, we have
-```{math}
-\begin{align*}
-    g^N &= g^{N_0 + N_1 \cdot 2 + N_2 \cdot 2^2 + \cdots N_r \cdot 2^r} \\
-    &= g^{N_0} \cdot (g^2)^{N_1} \cdot (g^{2^2})^{N_2} \cdots (g^{2^r})^{N_r} \\
-    &= a_0^{N_0} \cdot a_1^{N_1} \cdot a_2^{N_2} \cdots a_r^{N_r}.
-   \end{align*}
-```
-
-Note that the powers of $N_i$ do not require extra products, since if $N_i$ is $0$, the factor $a^{N_i} = 1$ and can be simply skipped, and if $N_i=1$, then $a_i^{N_i} = a_i$.  Hence, this last step requires *at most* another $r$ products.
-:::
-
-Therefore, with this method, we can compute $g^N$ in at most $2 r = 2 \cdot \lfloor \log_2(N) \rfloor$ products.
-
-```{warning}
-In the second step above, it is *very* important the we compute $g^{{2^k}}$ by squaring the previously computer $g^{2^{k-1}}$ (as I do below), and not directly, as in `g^(2^k)`.
-```
-
-How does it compare to the previous naive method, that required $N-1$ products?
-
-```{code-cell} ipython3
-N = 10^6
-floor(log(N, base=2)) + 2
-```
-
-So, for $N$ equal to one million, we go from $999{,}999$ products to only $21$!  That's a *huge* improvement!
-
-Let's do a concrete example, with the help from Sage.  Suppose we want to compute $11^{156}$ in $\mathbb{Z}/1237\mathbb{Z}$.
-
-First, we compute $156$ in base 2:
-
-```{code-cell} ipython3
-digits_base_2 = 156.digits(base=2)
-digits_base_2
-```
-
-The length is:
-
-```{code-cell} ipython3
-len(digits_base_2)
-```
-
-Now, we could create a list with the powers of $11$ modulo $1237$, but this can take some memory.  So, we will do one step at a time.  We initialize a variable `res` to keep the result (the final power) as $1$ and a variable `a` as $g$, or $11$ in our case.  Our computations will be *much* faster if we make `g = Mod(11, 1237)`, as Sage then will automatically (and efficiently) reduce the result of each squaring modulo $1237$:
-
-```{code-cell} ipython3
-res = 1
-a = Mod(11, 1237)
-```
-
-Now, at each step we look at the correspond binary digit:
-
-* if the digit is $1$, we replace `res` by its product with `a`;
-* if the digit is $0$, we do not change `res`.
-
-Then, we replace `a` by `a^2`.
-
-So, let's look at our first binary digit, remembering that Sage starts at index $0$:
-
-```{code-cell} ipython3
-digits_base_2[0]
-```
-
-Since it's zero, we only square `a`:
-
-```{code-cell} ipython3
-a ^= 2  # same as a = a^2
-```
-
-Next digit:
-
-```{code-cell} ipython3
-digits_base_2[1]
-```
-
-Also zero, so we just square `a` again:
-
-```{code-cell} ipython3
-a ^= 2  # same as a = a^2
-```
-
-Next:
-
-```{code-cell} ipython3
-digits_base_2[2]
-```
-
-Now the digit is $1$, so we do two steps:
-
-```{code-cell} ipython3
-res *= a  # same as res = res * a
-a ^= 2
-```
-
-Next digit:
-
-```{code-cell} ipython3
-digits_base_2[3]
-```
-
-One again:
-
-```{code-cell} ipython3
-res *= a
-a ^= 2
-```
-
-Next:
-
-```{code-cell} ipython3
-digits_base_2[4]
-```
-
-Two steps:
-
-```{code-cell} ipython3
-res *= a
-a ^= 2
-```
-
-Next:
-
-```{code-cell} ipython3
-digits_base_2[5]
-```
-
-Since the digit is now $0$, we only square `a`:
-
-```{code-cell} ipython3
-a ^= 2
-```
-
-Continue:
-
-```{code-cell} ipython3
-digits_base_2[6]
-```
-
-Square ony again:
-
-```{code-cell} ipython3
-a ^= 2
-```
-
-Next:
-
-```{code-cell} ipython3
-digits_base_2[7]
-```
-
-Now, in principle we need two steps, since the digit is $1$, but since it is the last digit, there is no need to square, only update `res`:
-
-```{code-cell} ipython3
-res *= a
-```
-
-Now, `res` should contain our power:
-
-```{code-cell} ipython3
-res
-```
-
-We can check with Sage:
-
-```{code-cell} ipython3
-Mod(11, 1237)^156
-```
-
-Note that we only had $11$ products (instead of $155$!) and we kept the numbers we are multiplying relatively small since we reduced the result modulo $1237$ at each step!
-
-:::{admonition} Homework
-:class: note
-
-As you might expect, you will implement this algorithm in your [homework](#sec-hw2).  Hopefully the steps above give you an idea on how to use a loop (and some if clauses) to automate the process.
-:::

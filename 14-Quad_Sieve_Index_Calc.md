@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # Quadratic Sieve and Index Calculus

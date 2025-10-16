@@ -5,13 +5,14 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  display_name: SageMath 10.5
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
+  name: sage-10.7
 ---
 
+(ch-primality)=
 # Primality Testing
 
 +++
@@ -102,7 +103,7 @@ In your [homework](#sec-hw6) you will write a function to test if a number is ei
 
 :::{note}
 
-Mathematicians proved that there *infinitely* many Carmichael numbers, but they are rare.
+Mathematicians proved that there are *infinitely* many Carmichael numbers, but they are rare.
 :::
 
 
@@ -346,7 +347,7 @@ You will implement this test in your [homework](#sec-hw6).
 
 ### Deterministic Miller-Rabin
 
-The [Generalized Riemann Hypothesis (GRH)](https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis) is a [conjecture](https://en.wikipedia.org/wiki/Conjecture) (i.e., a statement believed to be true, but for which there is still no mathematical proof) related to prime numbers.  Even stating it would be beyond the scope of this text, but it is one of the most important conjectures in all of Mathematics, and proving only a particular case, the (non-generalized )[Riemann Hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis), one of the [Millennium Prize Problems](https://en.wikipedia.org/wiki/Millennium_Prize_Problems), would pay you a million dollars.
+The [Generalized Riemann Hypothesis (GRH)](https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis) is a [conjecture](https://en.wikipedia.org/wiki/Conjecture) (i.e., a statement believed to be true, but for which there is still no mathematical proof) related to prime numbers.  Even stating it would be beyond the scope of this text, but it is one of the most important conjectures in all of Mathematics, and proving only a particular case, the (non-generalized) [Riemann Hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis), one of the [Millennium Prize Problems](https://en.wikipedia.org/wiki/Millennium_Prize_Problems), would pay you a million dollars.
 
 On the other hand, there is ample numerical and theoretical evidence that it is likely true, and many proved results in mathematics can be strengthened if we assume the GRH to be true.  For example, if the GRH is true, then we can use the Miller-Rabin test deterministically with far fewer tests:
 
@@ -451,7 +452,7 @@ Suppose we want to find a random $1024$-bit prime (e.g., to use with ElGamal's e
 ```{math}
 \frac{2^{1024}}{1024 \cdot \log(2)} - \frac{2^{1023}}{1023 \cdot \log(2)} \approx 1.26 \cdot 10^{305}
 ```
-such primes.  That is a lot, but the range is also huge: the probability that a random element in the range is prime is about $0.14\%$.  So, if we pick about $(0.0014)^{-1} \approx 714$ random elements in the range, there is a good change one of them will be prime.  (We can test them using Miller-Rabin.)
+such primes.  That is a lot, but the range is also huge: the probability that a random element in the range is prime is about $0.14\%$.  So, if we pick about $(0.0014)^{-1} \approx 714$ random elements in the range, there is a good chance one of them will be prime.  (We can test them using Miller-Rabin.)
 
 But we can do better!  For instance, we can avoid multiples of, say, $2$, $3$, $5$, $7$, and $11$.  Here is one way of doing it: pick a number relatively prime to $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 = 2310$, e.g., $13$.
 

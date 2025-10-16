@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # Discrete Logs, Diffie-Hellman Key Exchange, and the ElGamal Cryptosystem
@@ -125,7 +125,7 @@ For instance, in $\mathbb{Z}/31\mathbb{Z}$, we have that $17$ is a primitive roo
 :::{table} Powers of $17$ in $\mathbb{Z}/31\mathbb{Z}$
 :widths: grid
 
-| $k$ |  $7^k$ |   | $k$ | $17^k$ |   | $k$ | $17^k$ |
+| $k$ |  $17^k$ |   | $k$ | $17^k$ |   | $k$ | $17^k$ |
 |----:|:-------|---|----:|:-------|---|----:|:-------|
 |   0 | 1      |   |  10 | 25     |   |  20 | 5      |
 |   1 | 17     |   |  11 | 22     |   |  21 | 23     |
@@ -165,7 +165,7 @@ This means that Bob needs a way to *encode* the message and Alice needs a way to
 
 Formally, we write that if $m$ is the plain/unencrypted message, then Bob uses some *encoding key*, say $e$, to create a function $E_e$, called the *encryption function*, which depends on the key $e$, so that $E_e(m)$ produces the encrypted message.
 
-Alice then uses a *decoding key* $d$ (which will depend on the encoding key $e$) to produce a *decryption function* $D_d$ that can recover an encrypted message, i.e., such that $D_d(E_d(m)) = m$.
+Alice then uses a *decoding key* $d$ (which will depend on the encoding key $e$) to produce a *decryption function* $D_d$ that can recover an encrypted message, i.e., such that $D_d(E_e(m)) = m$.
 
 In our example of the Caesar Cipher, the encryption key $e$ was the table that would permute the letters of the alphabet, and the encryption function would use the table $e$ to replace the letters.  The decoding key $d$ was the inverse table of $e$, and the decoding function would use this reversed table to replace the letters based on this new table $d$.
 
@@ -331,7 +331,7 @@ B = g^b
 B
 ```
 
-+++ {"user_expressions": [{"expression": "A", "result": {"status": "ok", "data": {"text/plain": "125918"}, "metadata": {}}}, {"expression": "B", "result": {"status": "ok", "data": {"text/plain": "175817"}, "metadata": {}}}]}
++++ {"user_expressions": [{"expression": "A", "result": {"status": "ok", "data": {"text/plain": "142494"}, "metadata": {}}}, {"expression": "B", "result": {"status": "ok", "data": {"text/plain": "49255"}, "metadata": {}}}]}
 
 So, now Alice sends Bob $A$, i.e., {eval}`A`, and Bob sends Alice $B$, i.e., {eval}`B`, while keeping $a$ and $b$ for themselves.
 
@@ -394,6 +394,8 @@ Also note that if the order of the element $g$ were not prime, then we can compu
 |A| = \frac{|g|}{\gcd(|g|, a)} \qquad \Longrightarrow \qquad \gcd(|g|, a) = \frac{|g|}{|A|},
 ```
 and hence, since $|g|$ is known, we can find $\gcd(|g|, a)$, a divisor of $a$, giving us some information about Alice's private key $a$.  In particular, one can try to guess it by trying multiples of this found GCD.
+
+Even more importantly, if $|g|$ is not prime, there are methods that increase the efficiency of computing the discrete log $\log_g(A)$ (as above), making the key exchange considerably less secure!  (This will be discussed in the chapter [Improvements on Computations of Discrete Logs](#ch:improve_dl).)
 
 +++
 
@@ -491,7 +493,7 @@ m = Mod(1234, p)
 Now, Bob chooses his random ephemeral key $k$ (to be used only once):
 
 ```{code-cell} ipython3
-k = randint(2, p - 1)
+k = randint(2, p - 2)
 ```
 
 Then, computes $c_1$ and $c_2$ and gets the encrypted message $(c_1, c_2)$:

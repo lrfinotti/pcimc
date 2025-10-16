@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  display_name: SageMath 10.5
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
+  name: sage-10.7
 ---
 
 # Computing Discrete Logs
@@ -71,7 +71,7 @@ If $g$ is an element of order $N \geq 2$ in $\mathbb{F}_p^{\times}$ for some pri
 1) Let $n = \lfloor \sqrt{N} \rfloor + 1$ (so $n > \sqrt{N}$).
 2) Compute the list of elements of $\mathbb{F}_p^{\times}$: $\{1, g, g^2, g^3, \ldots ,  g^n\}$ (the *baby-steps*).
 3) Compute the inverse $g^{-n}$ of $g^n$ (computed in the previous step).
-4) In a loop, start computing $h, h \cdot g^{-n}, h \cdot h \cdot g^{-2n}, h \cdot g^{-3n}, \ldots, h \cdot g^{-n^2}$ (the *giant-steps*) until one these elements has a match in the list above.
+4) In a loop, start computing $h, h \cdot g^{-n}, h \cdot g^{-2n}, h \cdot g^{-3n}, \ldots, h \cdot g^{-n^2}$ (the *giant-steps*) until one these elements has a match in the list above.
 5) If we get to the last element $h \cdot g^{-n^2}$ and still found no match, then $\log_g(h)$ does not exist.  If we find a match, say $g^i = h \cdot g^{-jn}$, then $\log_g(h) = i + jn$ (in $\mathbb{Z}/m\mathbb{Z}$), i.e., we have that $g^{i+jn} = h$.
 :::
 
@@ -120,7 +120,7 @@ How many multiplications does the Baby-Step/Giant-Step Algorithm need?  To compu
 \end{align*}
 ```
 
-Computing the inverse $g^{n}$ of $g^n$ is fast, since we can use the *Extended Euclidean Algorithm*.
+Computing the inverse $g^{-n}$ of $g^n$ is fast, since we can use the *Extended Euclidean Algorithm*.
 
 In our loop, we have *at most* another $n$ multiplications by this $g^{-n}$:
 ```{math}

@@ -5,17 +5,18 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # Modular Arithmetic
 
 +++
 
+(sec-congruences)=
 ## Congruences
 
 +++
@@ -30,7 +31,7 @@ a \equiv b \pmod{m}.
 In this case, $m$ is called the *modulus*.
 :::
 
-So, it is easy to check if number are congruent: it is just a question about divisibility.
+So, it is easy to check if numbers are congruent: it is just a question about divisibility.
 
 
 **Examples:**
@@ -356,6 +357,7 @@ The GCD (first output) is $1$, so it *is* invertible.  It also tells us that
 (35 * 15) % 131
 ```
 
+(sec-int_mod_m)=
 ## The Ring of Integers Modulo $m$
 
 +++
@@ -586,7 +588,7 @@ Now, we also define
 ```{math}
 0 \cdot a = 0
 ```
-for any $a$ in $\mathbb{Z}/mZ$.  **Note:** The $0$ on left is the one from $\mathbb{Z}$, which the one on the right is the one from $\mathbb{Z}/mZ$.
+for any $a$ in $\mathbb{Z}/mZ$.  **Note:** The $0$ on left is the one from $\mathbb{Z}$, which the one on the right is the one from $\mathbb{Z}/m \mathbb{Z}$.
 
 If $k$ is a positive integer, we further define
 ```{math}
@@ -723,7 +725,7 @@ Similarly, remember our computation that
 5647438438 \cdot 85948594584 - 7548376839 \equiv 3 \pmod{5}.
 ```
 
-Like doing it by hand, is much better to first reduce modulo $5$ and then perform the operations:
+Like doing it by hand, is much better to first reduce modulo $5$ and then perform the operations.  Since the numbers above are too small to notice a real difference in computations, below we increase them considerably:
 
 ```{code-cell} ipython3
 a = 56474384387693274659724356924789347893479865923746592374659273452769469243
@@ -742,6 +744,7 @@ Mod(a * b - c, m)
 Mod(a, m) * Mod(b, m) - Mod(c, m)
 ```
 
+(sec-units_zm)=
 ## The Group of Units of $\mathbb{Z}/m\mathbb{Z}$
 
 +++

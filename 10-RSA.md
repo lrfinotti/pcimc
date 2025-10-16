@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  display_name: SageMath 10.5
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
+  name: sage-10.7
 ---
 
 # The RSA Cryptosystem
@@ -104,7 +104,7 @@ The security of ElGamal's cryptosystem is based on the difficulty of solving the
 :::{admonition} Question
 :class: note
 
-Given two distinct large primes $p$ and $q$, $c \in \mathbb{Z}/N\mathbb{Z}$, and a positive integer $e$, how can we find $x$ such that $x^e = c$ (in $\mathbb{Z}/N\mathbb{Z}$), i.e., find the $e$-th root of $c$ (in $\mathbb{Z}/N\mathbb{Z}$)?
+Given two distinct large primes $p$ and $q$, $N = pq$, $c \in \mathbb{Z}/N\mathbb{Z}$, and a positive integer $e$, how can we find $x$ such that $x^e = c$ (in $\mathbb{Z}/N\mathbb{Z}$), i.e., find the $e$-th root of $c$ (in $\mathbb{Z}/N\mathbb{Z}$)?
 :::
 
 We start approaching a simpler problem, when the modulus is *prime*:
@@ -174,17 +174,17 @@ The following proposition, gives a faster way to find roots in $\mathbb{Z}/N\mat
 :::{prf:proposition}
 :label: pr-root
 
-Let $p$ and $q$ be distinct primes, $N = pq$, $g = \gcd(p-1, q-1)$, $e$ a positive integer, and $d$ and inverse of $e$ modulo $(p-1)(q-1)/g$.  Then, for all $c \in (\mathbb{Z}/N\mathbb{Z})^{\times}$, we have that $x = c^d$ is such that $x^e = c$, i.e., $c^d$ is an $e$-th root of $c$ in $\mathbb{Z}/N\mathbb{Z}$.
+Let $p$ and $q$ be distinct primes, $N = pq$, $g = \gcd(p-1, q-1)$, $e$ a positive integer, and $d$ and inverse of $e$ modulo $(p-1)(q-1)/g$.  Then, for all $c \in \mathbb{Z}/N\mathbb{Z}$, we have that $x = c^d$ is such that $x^e = c$, i.e., $c^d$ is an $e$-th root of $c$ in $\mathbb{Z}/N\mathbb{Z}$.
 :::
 
 :::{important}
 
-This means that when finding $d$ to find the $e$-th root of $c$ (as in {prf:ref}`prop-root_mod_pq`), we can find an inverse in modulo $(p-1)(q-1)/g$ instead of modulo $(p-1)(g-1)$, which is likely faster (if $g>1$).
+This means that when finding $d$ to find the $e$-th root of $c$ (as in {prf:ref}`prop-root_mod_pq`), we can find an inverse in modulo $(p-1)(q-1)/g$ instead of modulo $(p-1)(g-1)$, which is likely faster (if $g>1$) and likekly yields a smaller decryption exponent.
 :::
 
 :::{prf:proof}
 
-By {prf:ref}`th-order_pq`, we have that $c^{(p-1)(q-1)/q} = 1$, so by {prf:ref}`pr-power_eq_1-2`, we have that $c^{ed} = c$.  Hence, if $x = c^d$, then $x^e = c^{de} = c$.
+By {prf:ref}`th-order_pq`, if $c$ is a unit, then we have that $c^{(p-1)(q-1)/g} = 1$, so by {prf:ref}`pr-power_eq_1-2`, we have that $c^{ed} = c^1 = c$.  If $c$ is not a unit, i.e., if $c=p$ or $c=q$, then an argument similar to one the in the proof of [](#prop-root_mod_pq), where we look at congruences modulo $p$ and $q$ separately, gives the result.  Hence, if $x = c^d$, then $x^e = c^{de} = c$.
 :::
 
 
@@ -259,6 +259,8 @@ c^d = \left( m^e \right) ^d = m^{de} = m \quad \text{(in $\mathbb{Z}/N\mathbb{Z}
 As we will see in a [later chapter](#ch-factorization), it is crucial to choose the primes $p$ and $q$ such that both $p-1$ and $q-1$ have large prime factors!
 :::
 
+The current recommendation is that each of these primes have at least $1024$ bits, meaning that each is at least $2^{1023}$, making $N$ a $2048$-bit integer.  For extra security, sometimes it is recommended to double the number of bits, with each prime being greater than or equal to $2^{2047}$.
+
 :::{note}
 
 1) Unlike ElGamal's cryptosystem, one cannot use someone else's setup, as $p$ and $q$ must be kept secret.
@@ -282,8 +284,79 @@ The RSA is still currently used, but has been mostly superseded by [elliptic cur
 
 +++
 
-## Implementation and Security Issues
+## Example
 
++++
+
+Let's illustrate the process with an example.  Let's say Alice takes $p=7853847607$ and $q=3654374677$, and so $N = pq = 28700901812037847939$.
+
+```{code-cell} ipython3
+p, q = 7853847607, 3654374677
+N = p * q
+N
+```
+
+Let's check that $p$ and $q$ are indeed prime:
+
+```{code-cell} ipython3
+is_prime(p) and is_prime(q)
+```
+
+Now, Alice can compute $\varphi(N)$:
+
+```{code-cell} ipython3
+phiN = (p - 1) * (q - 1)
+phiN
+```
+
+Then, Alice takes the encryption exponent $e = 2^{16} + 1$.  But we need to make sure it is relatively prime to $\varphi(N)$:
+
+```{code-cell} ipython3
+e = 2^16 + 1
+gcd(e, phiN)
+```
+
+It is, so we can use this $e$.  Now, Alice computes the decryption exponent:
+
+```{code-cell} ipython3
+d = ZZ(Mod(e, phiN)^(-1))
+d
+```
+
+Alternatively, she could also use:
+
+```{code-cell} ipython3
+g = gcd(p - 1, q - 1)
+d = ZZ(Mod(e, phiN // g)^(-1))
+d
+```
+
+Alice then publishes $N$ and $e$, keeping $p$, $q$, and $d$ secret.
+
+Now Bob wants to send a message to Alice, say:
+
+```{code-cell} ipython3
+m = Mod(1001001, N)
+```
+
+He then computes $m^e$ and sends it to Alice:
+
+```{code-cell} ipython3
+encrypted_message = m^e
+encrypted_message
+```
+
+Now Alice can recover the original message by raising the encrypted message to the power $d$:
+
+```{code-cell} ipython3
+encrypted_message^d
+```
+
+Success!
+
++++
+
+## Implementation and Security Issues
 
 ### Quantum Computers
 

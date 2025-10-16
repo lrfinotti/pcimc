@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # Introduction to Python, Sage, and Jupyter Notebooks
@@ -55,10 +55,16 @@ print("Hello world!")
 
 To edit a text cell, you need to double click on it.  (You will then see the markdown code.)  When done, you run it, like a code cell, with `Shift + Enter/Return`, to format the text.
 
-Note that the notebooks associated to this book use [MyST](https://mystmd.org/), which is an extension of Markdown, providing extra formatting options.  To read these properly within Jupyter, you might need to install [jupyterlab_myst](https://github.com/jupyter-book/jupyterlab-myst).  You can install it with
+Note that the notebooks associated to this book use [MyST](https://mystmd.org/), which is an extension of Markdown, providing extra formatting options.  To read these properly within Jupyter, you might need to install [jupyterlab_myst](https://github.com/jupyter-book/jupyterlab-myst).  You can install it in Python with:
 
 ```
 pip install jupyterlab_myst
+```
+
+In Sage you can install it with the following command (run in a terminal, like Windows' [Power Shell](https://learn.microsoft.com/en-us/powershell/scripting/overview?view=powershell-7.5) or [Mac Terminal](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)):
+
+```
+sage --pip install jupyterlab_myst
 ```
 
 +++
@@ -101,26 +107,6 @@ Here is an example of LaTeX (from calculus): we say that if {math}`f(x)` is *dif
 exists.  In the case, the value of the limit is called the *derivative* of $f(x)$ at $x=a$, and usually is denoted by $f'(a)$.
 
 +++
-
-### Tab Completion
-
-+++
-
-Jupyter Lab has *tab completion* for code cells.  This means that if you are typing a variable name or function name in a code cell and then press the key TAB (on the left of the Q key), it will give you the variables/functions that start with the characters you've already typed.
-
-```{code-cell} ipython3
-var_1 = 1
-var_2 = 2
-var_3 = 3
-```
-
-```{code-cell} ipython3
-# var_  # press TAB
-```
-
-```{code-cell} ipython3
-# min  # press tab
-```
 
 ## Basic Python/Sage
 
@@ -191,11 +177,11 @@ If we want the decimal in Sage, we have a few options.  We can make one of the n
 We cam use the method or function `numerical_approximation`:
 
 ```{code-cell} ipython3
-(4 / 6).numerical_approx()
+numerical_approx(4 / 6)
 ```
 
 ```{code-cell} ipython3
-numerical_approx(4 / 6)
+(4 / 6).numerical_approx()
 ```
 
 Note that the last two have options allow you specify the number of digits in the numerical approximation with the optional argument `digits=`:
@@ -359,6 +345,10 @@ numerical_approx(log(2))
 log(2).numerical_approx()
 ```
 
+### Getting Help
+
++++
+
 To get help on a particular function, you can type its name followed by a question mark `?`:
 
 ```{code-cell} ipython3
@@ -407,10 +397,6 @@ Log base $4$ of $16$, i.e, $\log_4(16)$:
 log(16, 4)
 ```
 
-### Getting Help
-
-+++
-
 Besides using `?` at then end, `help(...)`, and pressing Shit+TAB, one can see the [source code](https://en.wikipedia.org/wiki/Source_code) of a function with `??`:
 
 ```{code-cell} ipython3
@@ -451,7 +437,7 @@ tax_rate = 0.0925
 tip_percentage = 0.2
 
 tax = subtotal * tax_rate
-tip = subtotal * tip_percentage
+tip = (subtotal + tax) * tip_percentage
 
 total = subtotal + tax + tip
 
@@ -477,6 +463,20 @@ You should also try to avoid variable names already used in Python/Sage, as it w
 
 +++
 
+### Tab Completion
+
++++
+
+Jupyter Lab has *tab completion* for code cells.  This means that if you are typing a variable name or function name in a code cell and then press the key TAB (on the left of the Q key), it will give you the variables/functions that start with the characters you've already typed.
+
+```{code-cell} ipython3
+# tax  # press TAB
+```
+
+```{code-cell} ipython3
+# log  # press tab
+```
+
 ## Comments
 
 We can enter *comments* in code cells to help describe what the code is doing.  Comments are text entered in Python/Sage (e.g., in code cells) that is ignored when running the code, so it is only present to provide information about the code.
@@ -493,7 +493,7 @@ tax_rate = 0.0925  # tax rate
 tip_percentage = 0.2  # percentage for the tip
 
 tax = subtotal * tax_rate  # tax amount
-tip = subtotal * tip_percentage  # tip amount
+tip = (subtotal + tax) * tip_percentage  # tip amount
 
 # compute the total:
 total = subtotal + tax + tip
@@ -1013,7 +1013,7 @@ removed_element
 list_of_numbers  # again, list has changed!
 ```
 
-### List and Strings
+### Lists and Strings
 
 One can think of strings as (more or less) lists of characters.  (This is not 100% accurate, as we will see, but it is pretty close.)
 
@@ -2338,7 +2338,7 @@ The notation for list comprehensions are similar to math notation for sets.  For
 
 ```{math}
 :label: eq:set
-\{ x \in \{1, 2, \ldots, 31\} \; : \; \text{$x$ is prime} \}
+\{ x \in \{1, 2, \ldots, 30\} \; : \; \text{$x$ is prime} \}
 ```
 
 is the set
@@ -2444,7 +2444,7 @@ We can do the same in Python:
 
 ```{code-cell} ipython3
 def square(x):
-    return x ** 2
+    return x^2
 ```
 
 Here is a brief description of the syntax:
@@ -2486,7 +2486,7 @@ def square(x):
     OUTPUT:
     The square of the input.
     """
-    return x ** 2
+    return x^2
 ```
 
 It does not affect how the function works:
@@ -2513,7 +2513,7 @@ tax_rate = 0.0925  # tax rate
 tip_percentage = 0.2  # percentage for the tip
 
 tax = subtotal * tax_rate  # tax amount
-tip = subtotal * tip_percentage  # tip amount
+tip = (subtotal + tax) * tip_percentage  # tip amount
 
 # compute the total:
 total = subtotal + tax + tip
@@ -2541,7 +2541,7 @@ def restaurant_bill(subtotal, tax_rate, tip_percentage):
     Total price of the meal with taxes and tip.
     """
     tax = subtotal * tax_rate  # tax amount
-    tip = subtotal * tip_percentage  # tip amount
+    tip = (subtotal + tax) * tip_percentage  # tip amount
 
     # compute the total:
     total = subtotal + tax + tip
@@ -2585,7 +2585,7 @@ def restaurant_bill(subtotal, tax_rate=0.0925, tip_percentage=0.2):
     Total price of the meal with taxes and tip.
     """
     tax = subtotal * tax_rate  # tax amount
-    tip = subtotal * tip_percentage  # tip amount
+    tip = (subtotal + tax) * tip_percentage  # tip amount
 
     # compute the total:
     total = subtotal + tax + tip

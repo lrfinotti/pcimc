@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
+  name: sage-10.7
 ---
 
 (ch-number_theory)=
@@ -39,6 +39,7 @@ We will then spend sometime learning some of the basics of Number Theory (with a
 
 +++
 
+(sec-long_div)=
 ## Long Division
 
 +++
@@ -230,8 +231,8 @@ for _ in range(number_of_tests):
     expected = divmod(a, b)  # Sage's
     if result != expected:  # check for problems and print data!
         print(f"Failed for {a = } and {b = }.")
-        print(f"Sage's result: {sages}.")
-        print(f"My result:     {mine}")
+        print(f"Sage's result: {expected}.")
+        print(f"My result:     {result}")
         break  # stop!
 else:  # runs when for loop ended without break!!!!!
     print("It worked (for all tests)!")
@@ -267,6 +268,7 @@ If we only want to test for divisibility, we can simply use `a % b` in Sage/Pyth
 
 +++
 
+(sec-primes)=
 ## Primes
 
 +++
@@ -545,18 +547,18 @@ def prime_sieve(maxn):
     A list of all primes up to (and possibly including) maxn.
     """
     # dictionary for primes: key = number, value: is it prime?
-    primes = {i: True for i in range(2, maxn + 1)}
+    prime_dict = {i: True for i in range(2, maxn + 1)}
     last_to_try = floor(sqrt(maxn))  # we can stop here
     p = 2  # we start with 2
     while p <= last_to_try:
         # mark multiples of p as not prime
         for j in range(2 * p, maxn + 1, p):
-            primes[j] = False
+            prime_dict[j] = False
         # move on to the next prime
         p += 1
-        while (p <= last_to_try) and (not primes[p]):
+        while (p <= last_to_try) and (not prime_dict[p]):
             p += 1
-    return [x for x in primes if primes[x]]
+    return [x for x in prime_dict if prime_dict[x]]
 ```
 
 Let's test it:
@@ -872,8 +874,6 @@ In your [homework](#sec-hw1) you will automate this process, i.e., implement the
 
 +++
 
-Is the Euclidean Algorithm efficient?  It is clear is much better than our naive approaches above.  But how many long divisions do we need to perform?  Let's think of the worst case scenario.  The faster the numbers get smaller, the better.
-
 With some (relatively simple) math, one can prove that if the  sequence of remainder is $r_1$, $r_2$, $r_3$, ..., then
 ```{math}
 r_{i+2} < \frac{r_i}{2}, \quad \text{for $i=0,1,2, \ldots$}
@@ -884,26 +884,35 @@ Hence, we get:
 
 ```{math}
 \begin{align*}
-r_2 &< r_0/2\\
-r_4 &< r_2/2  < r_0/4\\
-r_6 &< r_4/2 < r_2/4 < r_0/8 \\
-r_8 &< r_6/2 < r_4/4 < r_2/ 8 < r_0 / 16\\
+r_2 &< b/2\\
+r_4 &< r_2/2  < b/4\\
+r_6 &< r_4/2 < r_2/4 < b/8 \\
+r_8 &< r_6/2 < r_4/4 < r_2/ 8 < b / 16\\
 & \;\; \vdots
 \end{align*}
 ```
 
-This means that $r_{2k} < \dfrac{r_0}{2^k}$.  Since $2^k$ grows very fast as $k$ increases, $r_{2k}$ gets small very fast.  With a little more math, one can show that
+(Here we are using $b$ as the "zero-th remainder", since we use it as the divisor for the first long division, so our bound above still works.)
+
+This means that $r_{2k} < \dfrac{b}{2^k}$.  Since $2^k$ grows very fast as $k$ increases, $r_{2k}$ gets small very fast.  With a little more math, one can show that
 ```{math}
 \text{number of long divisions} < 2 \log_2(b) + 2,
 ```
 where, again, $b$ is the smallest between $a$ and $b$.
 
-```{note}
+:::{note}
 
-Remember that $\log_2$ denotes the logarithm (or simply log) base $2$.  More genenally if $b$ is a positive real number different from $1$, the log base $b$ of $x$, denoted by $\log_b(x)$ is simply the power of $b$ that gives $x$.  For instance, $\log_3(9) = 2$, since $2$ is the power of the base, i.e., $3$, that gives the argument, i.e., $9$: $3^2 = 9$.  Similarly:
+Remember that $\log_2$ denotes the logarithm (or simply log) base $2$.  
+```{math}
+
+\log_b(x) = y \qquad \text{means} \qquad b^y = x.
+```
+For instance, $\log_3(9) = 2$, since $2$ is the power of the base, i.e., $3$, that gives the argument, i.e., $9$: $3^2 = 9$.
+
+Similarly:
   - $\log_2(16) = 4$, since $2^4 = 16$ and 
   - $\log_5(1/25) = -2$, since $5^{-2} = 1/25$.
-```
+:::
 
 +++
 
@@ -981,19 +990,19 @@ For example:
 \end{align*}
 ```
 
-In fact, there are *infinitely many* possibilities: let $t$ be any integer.  Then
+In fact, there are *infinitely many* possibilities: let $k$ be any integer.  Then
 ```{math}
-12 \cdot (-1 + 5t) + 15 \cdot (1 - 4t) = -12 + 60t + 15 - 60t = 15 - 12 = 3.
+12 \cdot (-1 + 5k) + 15 \cdot (1 - 4k) = -12 + 60k + 15 - 60k = 15 - 12 = 3.
 ```
 
 So,
 ```{math}
 \begin{align*}
-u &= -1 + 5t, \\
-v &= 1 + 4t,
+u &= -1 + 5k, \\
+v &= 1 + 4k,
 \end{align*}
 ```
-work (for $a=15$ and $b=12$) for *any* integer $t$!
+work (for $a=15$ and $b=12$) for *any* integer $k$!
 
 +++
 
@@ -1020,7 +1029,7 @@ Here is how we can do it: start with the trivial equalities:
 
 +++
 
-Now, we will perform the Euclidean Algorithm described above: we do the long division $149 = 58 \cdot 3 + 15$.  Then we subtract $149 - 3 \cdot 48$, but we will do it with *the whole equations* above:
+Now, we will perform the Euclidean Algorithm described above: we do the long division $149 = 48 \cdot 3 + 15$.  Then we subtract $149 - 3 \cdot 48$, but we will do it with *the whole equations* above:
 
 +++
 
@@ -1036,8 +1045,6 @@ Now, we will perform the Euclidean Algorithm described above: we do the long div
 ```
 
 +++
-
-The key idea is that when we multiply $149 \cdot 0 +  58 \cdot 1$ by $3$, we simply multiply the $0$ and $1$ by $3$ (by the *distributive*, *commutative*, and *associative* laws).  Let's write this more directly as:
 
 ```{math}
 \begin{array}{rcrclcrcl}
@@ -1057,7 +1064,7 @@ So, now we have the two equations:
 \end{array}
 ```
 
-And we can repeat, as with the Euclidean Algorithm: we divide $48 = 15 \cdot 3 + 3$:
+Repeat, as with the Euclidean Algorithm: we divide $48 = 15 \cdot 3 + 3$:
 
 ```{math}
 \begin{array}{rcrclcrcl}
@@ -1068,6 +1075,20 @@ And we can repeat, as with the Euclidean Algorithm: we divide $48 = 15 \cdot 3 +
 \end{array}
 ```
 
+
+:::{note}
+We are using the [distributive property](https://en.wikipedia.org/wiki/Distributive_property) here.  More precisely, we are factoring out the common terms ${\color{green} 159}$ and ${\color{green} 48}$:
+
+```{math}
+{\color{green} 159} \cdot {\color{red} 0} + (-3) \cdot {\color{green} 159 }\cdot {\color{red} 1} = {\color{green} 159} \cdot ({\color{red} 0} + (-3) \cdot {\color{red} 1}) = {\color{green} 159} \cdot ({\color{red} -3}),
+```
+and
+```{math}
+{\color{green} 48} \cdot {\color{blue} 1} + (-3) \cdot {\color{green} 48} \cdot {\color{blue} (-3)} = {\color{green} 48} \cdot ({\color{blue} 1} + (-3) \cdot {\color{blue} (-3)}) = {\color{green} 48} \cdot {\color{blue} 10}
+```
+:::
+
+
 So, now our two equations are:
 
 ```{math}
@@ -1077,7 +1098,7 @@ So, now our two equations are:
 \end{array}
 ```
 
-The next step is $15 = 3 \cdot 5 + 0$, so we know that $\gcd(149, 49) = 3$ and our last equation gives us $u$ and $v$:
+Next $15 = 3 \cdot 5 + 0$, so we know that $\gcd(149, 49) = 3$ and our last equation gives us $u$ and $v$:
 
 ```{math}
 \underbrace{3}_{=\gcd(159, 48)} = 159 \cdot  {\color{red} \underbrace{(-3)}_{=u}} +  48 \cdot {\color{blue} \underbrace{10}_{=v}}.

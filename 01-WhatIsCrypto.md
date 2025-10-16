@@ -6,11 +6,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # What is Cryptography?
@@ -666,7 +666,7 @@ def analyze_letter(text: str) -> None:
 analyze_letter(tale_text_enc)
 ```
 
-This gives us some guesses on what to try.  For instance, it seems that "F" is "e", "Y" is "t", and "D" is "a".  But let's try to get more certainty but also checking bigrams:
+This gives us some guesses on what to try.  For instance, it seems that "F" is "e", "Y" is "t", and "D" is "a".  But let's try to get more certainty by also checking bigrams:
 
 ```{code-cell} ipython3
 def analyze_bigram(text: str, num: int = 20) -> None:
@@ -1018,10 +1018,10 @@ An alternative would be to permute all the *bigrams*, like
 
 
 
-There $\dbinom{26}{2} = 325$ pairs of two letters, giving $325!$ (a number with $677$ *digits*) possible permutations!
+There $26^2 = 676$ pairs of two letters, giving $676!$ (a number with $1{,}622$ *digits*) possible permutations!
 
 ```{code-cell} ipython3
-factorial(325)
+factorial(676)
 ```
 
 (As a comparison, the [estimated number of atoms in the observable universe](https://www.livescience.com/how-many-atoms-in-universe.html) has about $82$ digits.)
@@ -1030,7 +1030,7 @@ factorial(325)
 
 Not only this makes brute force attacks "even more unfeasible", it makes statistical analysis a lot harder as well.  Even studying most frequent bigrams would be difficult, as common pairs can be broken between two sets of bigrams.
 
-The encryption and decryption process is slower and take a lot more memory (as the dictionaries will have $325$ entries instead of $26$), but it is still quite usable.
+The encryption and decryption process is slower and take a lot more memory (as the dictionaries will have $676$ entries instead of $26$), but it is still quite usable.
 
 Note that if the number of letters in the original message is odd, one can attach a random letter at the end to make it even, it would likely not affect the understanding when decrypted.
 

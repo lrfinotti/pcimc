@@ -6,11 +6,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.2
 kernelspec:
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
-  name: sage-10.5
 ---
 
 # About this Book
@@ -67,18 +67,18 @@ We will also discuss the main methods of attack to these, by discussing efficien
 
 To properly cover this topics, we need to cover some basic [Number Theory](#ch-number_theory), including:
 
-1) Long Division,
-2) Prime Numbers,
-3) Greatest Common Divisor, including the Euclidean Algorithm and Extended Euclidean Algorithm,
-4) Fundamental Theorem of Arithmetic,
-5) Congruences,
-6) Integers Modulo $m$ and its units,
-7) Euler's Theorem and Fermat's Little Theorem,
-8) the Chinese Remainder Theorem,
-9) Primality Testing (including the Miller-Rabin Probabilistic Test),
-10) Quadratic Reciprocity,
-11) Square Roots Modulo $m$,
-12) Elliptic Curves,
+1) [Long Division](#sec-long_div),
+2) [Prime Numbers](#sec-primes),
+3) [Greatest Common Divisor](#sec-gcd), including the {prf:ref}`Euclidean Algorithm <alg-ea>` and {prf:ref}`Extended Euclidean Algorithm <al-eea>`,
+4) {prf:ref}`Fundamental Theorem of Arithmetic <th-fta>`,
+5) [Congruences](#sec-congruences),
+6) [Integers Modulo $m$](#sec-int_mod_m) and its [units](#sec-units_zm),
+7) {prf:ref}`Euler's Theorem <th-euler>` and {prf:ref}`Fermat's Little Theorem <th-flt>`,
+8) the [Chinese Remainder Theorem](#sec-crt),
+9) [Primality Testing](#ch-primality) (including the {prf:ref}`Miller-Rabin Probabilistic Test <al-mr>`),
+10) [Quadratic Reciprocity](#sec-quad_rec),
+11) [Square Roots Modulo $m$](#ch-sqrt_zm),
+12) [Elliptic Curves](#sec-ec),
 13) and related computational problems.
 
 We will also have a very practical approach when covering this theory.  Although we will provide proofs to the simpler results, we often will just demonstrate statements with some concrete computations.  Concrete examples will also be provided to illustrate the statements.  Moreover, the computations will always be done with the help of [Sage](https://www.sagemath.org/).  Hence, although our goal is to illustrate the importance of mathematics in cryptography, we do not require any higher-level background in mathematics.

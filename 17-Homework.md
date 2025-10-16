@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  name: sage-10.5
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
 ---
 
@@ -56,9 +56,9 @@ This set contains five problems:
 This set contains four problems:
 
 1) *Factorization of Integers:* Give the {prf:ref}`prime factorization <th-fta>` of an integer $n$.
-2) *Euler Phi Function:* Compute the $\varphi(n)$, where $\varphi$ is the {prf:ref}`Euler Phi Function <def-euler_phi>`.
 3) *Representation in Base $b$:* Given an integer $n$, {prf:ref}`compute its representation in a given base<al-base>`.
 4) *Fast Exponentiation Modulo $m$:* Compute powers modulo $m$ quickly using the {prf:ref}`Fast Powering Algorithm <al-fast_power>`.
+2) *Euler Phi Function:* Compute the $\varphi(n)$, where $\varphi$ is the {prf:ref}`Euler Phi Function <def-euler_phi>`.
 
 +++
 

@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.1
+    jupytext_version: 1.17.3
 kernelspec:
-  name: sage-10.5
-  display_name: SageMath 10.5
+  name: sage-10.7
+  display_name: SageMath 10.7
   language: sage
 ---
 
@@ -87,7 +87,7 @@ The following idea and resulting algorithm were introduced by [J. Pollard](https
 Suppose you want to factor $N = pq$, where $p$ and $q$ are very large distinct primes, as used with the RSA encryption.  Suppose that somehow we find an integer $L$ such that:
 
 1) $L = (p - 1)i$, for some integer $i$, and so $p - 1$ divides $L$;
-2) $L = (q - 1)j + k$, for integers $i$ and $k$, with $k \in \{ 1, 2, \ldots, (q-2) \}$, and so $q-1$ does *not* divide $L$.
+2) $L = (q - 1)j + k$, for integers $j$ and $k$, with $k \in \{ 1, 2, \ldots, (q-2) \}$, and so $q-1$ does *not* divide $L$.
 
 Then, if $\gcd(a, N) = 1$, i.e., $a$ not divisible by either $p$ or $q$, then, by {prf:ref}`Fermat's Little Theorem <th-flt>` (or {prf:ref}`Euler's Theorem <th-euler>`):
 ```{math}
