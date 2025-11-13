@@ -108,7 +108,54 @@ a^{n!} = \left( a^{p-1} \right)^{n!/(p-1)} \equiv 1^{n!/(p-1)} = 1 \pmod{p}
 
 Hoping that $a^{n!} \not\equiv 1 \pmod{q}$, which can happen with a reasonable likelihood, as observed above, we can reduce $a^{n!}$ modulo $N$, obtaining, say, $r$, and then compute $\gcd(r, N)$.  If it is neither $1$ nor $N$, then this GCD is $p$, one the prime factors, and we can factor $N$.
 
-Here is a possible procedure:
++++
+
+Here is an example: consider $p = 76801$ and $q = 55837$.
+
+```{code-cell} ipython3
+p, q = 76801, 55837
+is_prime(p), is_prime(q)
+```
+
+Let's factor $p-1$ and $q-1$:
+
+```{code-cell} ipython3
+factor(p - 1)
+```
+
+```{code-cell} ipython3
+factor(q - 1)
+```
+
+We need $n$ such that $n!$ is divisible by $p - 1$, so  we need $n \geq 12$:
+
+```{code-cell} ipython3
+factorial(11) % (p - 1)
+```
+
+```{code-cell} ipython3
+factorial(12) % (p - 1)
+```
+
+(So, indeed $n$ is relatively small!)
+
+On the other hand, $q - 1$ does not divide $12!$:
+
+```{code-cell} ipython3
+factorial(12) % (q - 1)
+```
+
+So, we see that:
+
+```{code-cell} ipython3
+Mod(2, p)^factorial(12)
+```
+
+```{code-cell} ipython3
+Mod(2, q)^factorial(12)
+```
+
+Here is a possible factorization procedure that uses this idea:
 
 :::{prf:algorithm} Pollard's $p-1$ Factorization
 :label: al-pollard
@@ -117,7 +164,7 @@ Here is a possible procedure:
 Given a composite integer $N$, we want to find a proper factor (i.e., a factor different from $1$ and $N$) of $N$.
 
 1) Choose a bound $B$ for $n$ (as in the $n!$ above).
-2) Initialize $a \leftarrow 2$ and $b \leftarrow a$.
+2) Initialize $a \leftarrow 2$ (in $\mathbb{Z}/N\mathbb{Z}$) and $b \leftarrow a$.
 3) For $j$ in $\{ 2, 3, \ldots, B \}$:
    1) Set $b$ as the reduction modulo $N$ of $b^j$.
    2) Compute $d = \gcd(b-1, N)$.
@@ -131,7 +178,7 @@ b \leftarrow a = a^{1!}, \quad b \leftarrow b^2 = a^2 = a^{2!}, \quad b \leftarr
 ```
 
 
-One can also try to reduce the number of operations: note that of $(p-1)$ divides $n!$, then it divides $m!$ for any $m > n$ (as $n!$ is then a factor of $m!$).  So, instead of computing $\gcd(b-1, N)$ at every step, we can do it at every $k$ steps, reducing the number of operations.  So, we would only compute $\gcd(a^{k!} - 1, N)$, $\gcd(a^{(2k)!} - 1, N)$, $\gcd(a^{(3k)!} - 1, N)$, etc.
+One can also try to reduce the number of operations: note that if $(p-1)$ divides $n!$, then it divides $m!$ for any $m > n$ (as $n!$ is then a factor of $m!$).  So, instead of computing $\gcd(b-1, N)$ at every step, we can do it at every $k$ steps, reducing the number of operations.  So, we would only compute $\gcd(a^{k!} - 1, N)$, $\gcd(a^{(2k)!} - 1, N)$, $\gcd(a^{(3k)!} - 1, N)$, etc.
 
 The downside of this approach is that increases the chances that both $p-1$ and $q-1$ divide $a^{(rk)!}$, which we need to avoid.  But, if $k$ is not too large, this is not very likely and it might be worth the risk.
 
@@ -175,10 +222,10 @@ Let's try to use this method to factor $N = 4{,}288{,}337{,}437$:
 N = 4288337437
 ```
 
-We initialize $a$ and $b$ as $2$:
+We initialize $a$ and $b$ as $2$ modulo $N$:
 
 ```{code-cell} ipython3
-a = b = 2
+a = b = Mod(2, N)
 ```
 
 Now, comes the loop.  Here, we will not explicitly choose $B$, but just see how many iterations we need until we find a factor.
@@ -187,18 +234,18 @@ We start with $j=2$, and set $b$ to the residue of $b^2$ modulo $N$.
 
 ```{code-cell} ipython3
 j = 2
-b = ZZ(Mod(b, N)^j)
+b ^= j  # or b = b^j
 ```
 
 :::{important}
 
-Note that we use `Mod(b, N)^j` to efficiently compute the power $b^j$ and reduce it modulo $N$, and then `ZZ` to convert it back to an integer.  (We convert it to an integer so that we can compute the GCD below.)  Do not use `Mod(b^j, N)`, as it is a lot less efficient.
+Note that we use `Mod(b, N)^j` to efficiently compute the power $b^j$ and reduce it modulo $N$.  **Do not** use `Mod(b^j, N)`, as it is a lot less efficient.
 :::
 
-Now, we compute the GCD of $b-1$ and $N$, and check if we get something different from $1$ and $N$.
+Now, we compute the GCD of $b-1$ and $N$, first converting $b$ back to $\mathbb{Z}$, and check if we get something different from $1$ and $N$.  (Note we need to convert $b$ to an integer.)
 
 ```{code-cell} ipython3
-d = gcd(b - 1, N)
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
@@ -206,71 +253,71 @@ We didn't, so we repeat:
 
 ```{code-cell} ipython3
 j = 3
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 4
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 5
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 6
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 7
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 8
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 9
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 10
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 11
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 12
-b = ZZ(Mod(b, N)^j)
-d = gcd(b - 1, N)
+b ^= j
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
@@ -293,26 +340,26 @@ Let's now illustrate the method if we compute the GCD only every $k$ steps.  Let
 We initialize it the same way:
 
 ```{code-cell} ipython3
-a = b = 2
+a = b = Mod(2, N)
 ```
 
 But now we compute $k$ consecutive powers, without computing the GCD:
 
 ```{code-cell} ipython3
 j = 2
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 3
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 4
-b = ZZ(Mod(b, N)^j)
+b ^= j
 ```
 
 Then, we compute the GCD.
 
 ```{code-cell} ipython3
-d = gcd(b - 1, N)
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
@@ -320,15 +367,15 @@ Since we got $1$, we repeat: three consecutive powers, and then the GCD:
 
 ```{code-cell} ipython3
 j = 5
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 6
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 7
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
-d = gcd(b - 1, N)
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
@@ -336,29 +383,29 @@ Repeat it:
 
 ```{code-cell} ipython3
 j = 8
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 9
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 10
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
-d = gcd(b - 1, N)
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
 ```{code-cell} ipython3
 j = 11
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 12
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
 j = 13
-b = ZZ(Mod(b, N)^j)
+b ^= j
 
-d = gcd(b - 1, N)
+d = gcd(ZZ(b) - 1, N)
 d
 ```
 
@@ -473,7 +520,7 @@ But still, finding $a$ and $b$ from [](#eq-diff_sqrs) will likely take too long,
 Here is the general procedure to find $a$ and $b$ as in [](#eq-diff_sqrs):
 
 
-1) **Relation Building:**  Find "many" $a_1, a_2, \ldots, a_r < \lfloor N \rfloor$ such that the reduction modulo $N$ of $a_i^2$, which we shall denote by $c_i$, is {prf:ref}`B-smooth <def-b_smooth>` for some relatively small $B$.
+1) **Relation Building:**  Find "many" $a_1, a_2, \ldots, a_r > \lfloor \sqrt{N} \rfloor$ such that the reduction modulo $N$ of $a_i^2$, which we shall denote by $c_i$, is {prf:ref}`B-smooth <def-b_smooth>` for some relatively small $B$.
 
 2) **Elimination:**  Take a product of $c_{i_1} c_{i_2} \cdots c_{i_s}$ of *some* of the $c_i$'s such that every prime in the product appears an *even* number of times, i.e., with an even power in the prime factorization, so that $c_{i_1} c_{i_2} \cdots c_{i_s} = b^2$ for some integer $b$.
 
@@ -486,7 +533,7 @@ so we compute $\gcd(N, a - b)$.  If this GCD is neither $1$ nor $N$, we've found
 
 :::{note}
 
-The fact that $a_i > \lfloor N \rfloor$ implies that $a_i^2 > N$, so when we reduce $a_i^2$ modulo $N$ (to get a number between $0$ and $N-1$), we are getting a different integer than $a_i^2$ itself.  This is important for this method!  If not, in the *Elimination* process, each $c_i$ would automatically always have even powers for each prime divisor, making the process futile.
+The fact that $a_i > \lfloor \sqrt{N} \rfloor$ implies that $a_i^2 > N$, so when we reduce $a_i^2$ modulo $N$ (to get a number between $0$ and $N-1$), we are getting a different integer than $a_i^2$ itself.  This is important for this method!  If not, in the *Elimination* process, each $c_i$ would automatically always have even powers for each prime divisor, making the process futile.
 :::
 
 :::{important}
@@ -1026,7 +1073,7 @@ The idea is to simply see how many times each prime less than or equal to $B$ di
 Remember that we can use `valuation(a, p)` in Sage to see how many times the prime `p` divides `a`.  Hence, to check for $B$-smoothness, we can do
 
 ```python
-a == [p^(valuation(a, p)) for p in primes(B + 1)]
+a == prod(p^(valuation(a, p)) for p in primes(B + 1))
 ```
 
 For example:
@@ -1038,7 +1085,7 @@ a = 505315045110283216972911558435118337
 B = 23
 
 # test
-if a == [p^(valuation(a, p)) for p in primes(B + 1)]:
+if a == prod(p^(valuation(a, p)) for p in primes(B + 1)):
     print(f"{a} is {B}-smooth.")
 else:
     print(f"{a} is not {B}-smooth.")

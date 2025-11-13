@@ -6,11 +6,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.2
+    jupytext_version: 1.17.3
 kernelspec:
-  name: sage-10.7
   display_name: SageMath 10.7
   language: sage
+  name: sage-10.7
 ---
 
 (ch-sqrt_zm)=
@@ -366,7 +366,7 @@ b = p_1^{r_1} p_2^{r_2} \cdots p_k^{r_k}.
 ```
 Then, we define the Jacobi symbol
 ```{math}
-\left(\frac{a}{b}\right) = {\left(\frac{a}{p_1}\right)}^{e_1} {\left(\frac{a}{p_2}\right)}^{e_2} \cdots {\left(\frac{a}{p_k}\right)}^{e_k}.
+\left(\frac{a}{b}\right) = {\left(\frac{a}{p_1}\right)}^{r_1} {\left(\frac{a}{p_2}\right)}^{r_2} \cdots {\left(\frac{a}{p_k}\right)}^{r_k}.
 ```
 (Note that the $\left(\frac{a}{p_i}\right)$ on the right are *Legendre symbols*.)
 :::
@@ -954,7 +954,7 @@ Then,
 \end{align*}
 ```
 
-Now, we know that $p^k \mid (b_k^2 - a)$, so $p^{2k} \mid (b_k^2 - a)$, and since $2k > k+1$ (as $k \geq 1$), we have that $p^{k+1} \mid (b_k^2 - a)$.  Hence, in the expression above we get $b_{k+1}^2 \equiv a \pmod{p^{k+1}}$.
+Now, we know that $p^k \mid (b_k^2 - a)$, so $p^{2k} \mid (b_k^2 - a)^2$, and since $2k > k+1$ (as $k \geq 1$), we have that $p^{k+1} \mid (b_k^2 - a)$.  Hence, in the expression above we get $b_{k+1}^2 \equiv a \pmod{p^{k+1}}$.
 
 For the second part, suppose that $b^2 \equiv a \pmod{p^{k+1}}$ and $b \equiv b_k \pmod{p^k}$, where $b_k^2 \equiv a \pmod{p^k}$.
 
@@ -982,7 +982,7 @@ Let's describe now the algorithm that given a square root $b$ of $a$ modulo an o
 :::{prf:algorithm} Square Root Modulo Powers of Odd Primes
 :label: al-sqrt-power-p
 
-Given an odd prime $p$, aninteger $a$ not divisible by $p$, a square root of $b$ of $a$ modulo $p$, and some integer $n \geq 1$, we find a square root of $a$ modulo $p^n$:
+Given an odd prime $p$, an integer $a$ not divisible by $p$, a square root of $b$ of $a$ modulo $p$, and some integer $n \geq 1$, we find a square root of $a$ modulo $p^n$:
 
 1) For $k$ in $\{2, 3, 4, \ldots, n\}$, we do:
    1) Set $c$ as an inverse of $2b$ modulo $p^k$.
@@ -1181,7 +1181,7 @@ Note that the second part is weaker than for $p$ odd: as we have $b \equiv b_{k+
 
 :::{prf:proof}
 
-First, note that since $2^{k-1} \mid \Delta_k$, we have that $2^{k-2} \mid \Delta_k^2$.  Since $k \geq 3$, we have that $2k-2 \geq k + 1$, and we have that $2^{k+1} \mid \Delta_k^2$.  Thus
+First, note that since $2^{k-1} \mid \Delta_k$, we have that $2^{2k-2} \mid \Delta_k^2$.  Since $k \geq 3$, we have that $2k-2 \geq k + 1$, and we have that $2^{k+1} \mid \Delta_k^2$.  Thus
 ```{math}
 \begin{align*}
 b_{k+1}^2 &= (b_k + \Delta_k)^2 \\

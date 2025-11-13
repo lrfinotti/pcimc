@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.2
+    jupytext_version: 1.18.1
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  name: sage-10.5
+  display_name: SageMath 10.5
   language: sage
 ---
 
@@ -207,7 +207,7 @@ b_smooth_sieve(100, 5)
 (sec-relation_building)=
 ### Relation Building
 
-The method above works for consecutive numbers.  But in our application, we need to find $a$'s, with $q > \sqrt{N}$,  such that the reduction modulo $N$ of $a^2$ are $B$-smooth.  Hence, we need to adapt our previous method.
+The method above works for consecutive numbers.  But in our application, we need to find $a$'s, with $a > \sqrt{N}$,  such that the reduction modulo $N$ of $a^2$ are $B$-smooth.  Hence, we need to adapt our previous method.
 
 We define the function $F(t) = t^2 - N$ (so $t$ is a variable and $N = pq$ the number we are trying to factor).  Then, if $\sqrt{N} < a < \sqrt{2N}$, we have that $0 < F(a) < N$, and hence $F(a)$ is its own reduction modulo $N$ and congruent to $a^2$ modulo $N$, i.e., $F(a)$ is the corresponding $c$.  Note that we had to restrict the size of $a$, but it helps avoid reducing $a^2$ modulo $N$: no long division, we just subtract $N$.
 
@@ -227,7 +227,7 @@ F(t) \equiv 0 \pmod{p}, \quad \text{i.e.,} \quad t^2 \equiv N \pmod{p}.
 ```
 This means that $N$ is a square modulo $p$.  Fortunately, we have seen how to do this, for instance, we can use [Quadratic Reciprocity](#sec-quad_rec).  If $N$ is not square modulo $p$, we move to the next prime.
 
-Note that if $p \mid N$, then we found a prime factor and are done.  So, let's assume that $p \nmid N$.  Then, if $N$ is a square modulo $p$, we get either two square roots, when $p$ is odd, or four, when $p=2$.  If $c$ is a square root of $N$, i.e., $c^2 \equiv N \pmod{p}$, then $F(c), F(c + p), F(c + 2p), \ldots$ are all divisible by $p$ (i.e., congruent to $0$ modulo $p$).  Then, as with consecutive numbers, we sieve through the list by dividing each every $p$ terms of our list by $p$.  More precisely, if $c_p$ is the smallest integer in $a, a+1, a+2, \ldots, b$ such that $c_p \equiv c \pmod{p}$, then we divide $F(c_p), F(c_p+p), F(c_p + 2p) \ldots$ by $p$.
+Note that if $p \mid N$, then we found a prime factor and are done.  So, let's assume that $p \nmid N$.  Then, if $N$ is a square modulo $p$, we get either two square roots, when $p$ is odd, or one, two, or four, when $p=2$.  If $c$ is a square root of $N$, i.e., $c^2 \equiv N \pmod{p}$, then $F(c), F(c + p), F(c + 2p), \ldots$ are all divisible by $p$ (i.e., congruent to $0$ modulo $p$).  Then, as with consecutive numbers, we sieve through the list by dividing each every $p$ terms of our list by $p$.  More precisely, if $c_p$ is the smallest integer in $a, a+1, a+2, \ldots, b$ such that $c_p \equiv c \pmod{p}$, then we divide $F(c_p), F(c_p+p), F(c_p + 2p) \ldots$ by $p$.
 
 But we need to also divide the terms that are divisible by higher powers of $p$.  For that, we can use Hensel's Lemma (i.e., {prf:ref}`th-hl-sqrt-odd` and {prf:ref}`th-hl-sqrt-2`) to solve
 ```{math}
@@ -283,7 +283,7 @@ We know how to find square roots modulo $p$ or verify if there is no such root. 
 
 ### Example
 
-Let's illustrate the process with an example: let $N = 1073$.  Then, $a = \lfloor \sqrt{1073} \rfloor + 1 = 33$.  Let's use $b = 46 < \sqrt{2 \cdot 1147}$.  So, we computer $F(33), F(34), F(35), \ldots , F(46)$:
+Let's illustrate the process with an example: let $N = 1073$.  Then, $a = \lfloor \sqrt{1073} \rfloor + 1 = 33$.  Let's use $b = 46 < \sqrt{2 \cdot 1073}$.  So, we computer $F(33), F(34), F(35), \ldots , F(46)$:
 
 ```{code-cell} ipython3
 N = 1073
@@ -526,7 +526,8 @@ Here we introduce the most efficient method to solve the *Discrete Log Problem* 
 We call the (computationally intensive) problem of computing a discrete log $\log_g(a)$, i.e., finding a power $x$ (in $\mathbb{Z}/|a|\mathbb{Z}$) such that $g^x = a$ in $\mathbb{Z}/m\mathbb{Z}$, the *discrete log problem (DLP)*.
 :::
 
-As in the context of the ElGamal cryptosystem, we take the modulus $m$ to be a prime $p$ and the base $g$ to be a primitive root in $\mathbb{F}_p$.   Suppose we want then to compute $\log_g(h)$, i.e., find a power $x$ such that $g^x = h$ in $\mathbb{F}_p$.
+
+As in the context of the ElGamal cryptosystem, we take the modulus $m$ to be a prime $p$.  On the other hand, we will take the base $g$ to be a *primitive root* in $\mathbb{F}_p$.   Suppose we want then to compute $\log_g(h)$, i.e., find a power $x$ such that $g^x = h$ in $\mathbb{F}_p$.  In this case, we can assume that $x$ (i.e., $\log_g(h)$) is in $\mathbb{Z}/(p-1)\mathbb{Z}$.
 
 +++
 
@@ -534,11 +535,11 @@ As in the context of the ElGamal cryptosystem, we take the modulus $m$ to be a p
 
 The idea is the following: let $B$ be a positive number and $\ell_1, \ell_2, \ldots , \ell_n$ be all primes less than or equal to $B$.  Then, we solve (with a method to be described below):
 ```{math}
-\log_g(\ell_1), \quad \text{for $i=1, 2, \ldots, n$.}
+\log_g(\ell_i), \quad \text{for $i=1, 2, \ldots, n$.}
 ```
 Then, we compute $h \cdot g^{-k}$ (in $\mathbb{F}_p$) for $k=0, 1, 2, \ldots$ until the result is $B$-smooth.  This has to eventually happen, since these values will run over all elements of $\mathbb{F}_p^{\times}$.  So, we have:
 ```{math}
-h \cdot g^{k} = \ell_1^{r_1} \cdot \ell_2^{r_2} \cdots \ell_n^{r_n}
+h \cdot g^{-k} = \ell_1^{r_1} \cdot \ell_2^{r_2} \cdots \ell_n^{r_n}
 ```
 for some positive integers $r_1, r_2, \ldots , r_n$.
 
@@ -612,8 +613,8 @@ On the other hand, in the present case, we not only need to determine if numbers
 
 ```{code-cell} ipython3
 element = ZZ(h)  # convert to an integer
-powers = [valuation(element, l) for l in B_primes]  # powers
-element == prod(l^r for l, r in zip(B_primes, powers))  # is it B-smooth?
+exponents = [valuation(element, l) for l in B_primes]  # exponents
+element == prod(l^r for l, r in zip(B_primes, exponents))  # is it B-smooth?
 ```
 
 So, $h$ is not $B$-smooth.  We then try $h \cdot g^{-1}$:
@@ -621,42 +622,42 @@ So, $h$ is not $B$-smooth.  We then try $h \cdot g^{-1}$:
 ```{code-cell} ipython3
 g_inv = g^(-1)  # compute it only once!
 element = ZZ(h * g_inv)
-powers = [valuation(element, l) for l in B_primes]
-element == prod(l^r for l, r in zip(B_primes, powers))
+exponents = [valuation(element, l) for l in B_primes]
+element == prod(l^r for l, r in zip(B_primes, exponents))
 ```
 
 Since it is not $B$-smooth, we try $h \cdot g^{-2}$:
 
 ```{code-cell} ipython3
 element = ZZ(element * g_inv)
-powers = [valuation(element, l) for l in B_primes]
-element == prod(l^r for l, r in zip(B_primes, powers))
+exponents = [valuation(element, l) for l in B_primes]
+element == prod(l^r for l, r in zip(B_primes, exponents))
 ```
 
-We keep trying $h \cdot g^{-3}, h \cdot g^{4}, \ldots$ until we find a $B$-smooth one:
+We keep trying $h \cdot g^{-3}, h \cdot g^{-4}, \ldots$ until we find a $B$-smooth one:
 
 ```{code-cell} ipython3
 element = ZZ(element * g_inv)  # i = -3
-powers = [valuation(element, l) for l in B_primes]
-element == prod(l^r for l, r in zip(B_primes, powers))
+exponents = [valuation(element, l) for l in B_primes]
+element == prod(l^r for l, r in zip(B_primes, exponents))
 ```
 
 ```{code-cell} ipython3
 element = ZZ(element * g_inv)  # i = -4
-powers = [valuation(element, l) for l in B_primes]
-element == prod(l^r for l, r in zip(B_primes, powers))
+exponents = [valuation(element, l) for l in B_primes]
+element == prod(l^r for l, r in zip(B_primes, exponents))
 ```
 
 ```{code-cell} ipython3
 element = ZZ(element * g_inv)  # i = -5
-powers = [valuation(element, l) for l in B_primes]
-element == prod(l^r for l, r in zip(B_primes, powers))
+exponents = [valuation(element, l) for l in B_primes]
+element == prod(l^r for l, r in zip(B_primes, exponents))
 ```
 
 Ah, so $h \cdot g^{-5}$ is $B$-smooth.  According to [](#eq-index-calc1), we have that the discrete log $\log_g(h)$ is:
 
 ```{code-cell} ipython3
-disc_log = (5 + sum(r * log_l for r, log_l in zip(powers, logs_B))) % (p - 1)
+disc_log = (5 + sum(r * log_l for r, log_l in zip(exponents, logs_B))) % (p - 1)
 disc_log
 ```
 
@@ -680,7 +681,7 @@ So, how can we efficiently compute $\log_g(\ell_1), \log_g(\ell_2), \ldots, \log
 
 The idea is to choose some *random* exponents $a \in \mathbb{Z}/(p-1)\mathbb{Z}$ and compute $g^{a}$.  If the result is $B$-smooth, we save it in a list, if not, we discard it and try another random $a$.  We repeat this process until we have enough $B$-smooth powers of $g$.  We need at least $\pi(B)$ (i.e., the number of primes less than or equal to $B$, which we denoted by $n$ here) distinct powers of $g$.
 
-So, assume that we have powers $a_1, a_2, \ldots, a_m$ (for some $m \geq n = \pi(B)$), with $g^{a_i}$ $B$-smooth, say:
+So, assume that we have exponents $a_1, a_2, \ldots, a_m$ (for some $m \geq n = \pi(B)$), with $g^{a_i}$ $B$-smooth, say:
 ```{math}
 \begin{align*}
 g^{a_1} &= \ell_1^{r_{1,1}} \cdot \ell_2^{r_{1,2}} \cdots \ell_n^{r_{1,n}} \\
@@ -693,20 +694,20 @@ g^{a_m} &= \ell_1^{r_{m,1}} \cdot \ell_2^{r_{m,2}} \cdots \ell_n^{r_{m,n}}
 Taking $\log_g$, we obtain
 ```{math}
 \begin{align*}
-a_1 &= r_{1,1} \log_g(\ell_1) + r_{1,2} \log_g(\ell_2) + r_{1,n} \log_g(\ell_n) \\
-a_2 &= r_{2,1} \log_g(\ell_1) + r_{2,2} \log_g(\ell_2) + r_{2,n} \log_g(\ell_n) \\
+a_1 &= r_{1,1} \log_g(\ell_1) + r_{1,2} \log_g(\ell_2) + \cdots + r_{1,n} \log_g(\ell_n) \\
+a_2 &= r_{2,1} \log_g(\ell_1) + r_{2,2} \log_g(\ell_2) + \cdots + r_{2,n} \log_g(\ell_n) \\
 & \;\; \vdots \\
-a_m &= r_{m,1} \log_g(\ell_1) + r_{m,2} \log_g(\ell_2) + r_{m,n} \log_g(\ell_n)
+a_m &= r_{m,1} \log_g(\ell_1) + r_{m,2} \log_g(\ell_2) + \cdots + r_{m,n} \log_g(\ell_n)
 \end{align*}
 ```
 
 Note that all the $a_i$'s and $r_{i,j}$'s are known, and we are trying to find the $\log_g(\ell_j)$'s.  These should be then the solution of the system
 ```{math}
 \begin{align*}
-a_1 &= r_{1,1} x_1 + r_{1,2} x_2 + r_{1,n} x_n \\
-a_2 &= r_{2,1} x_1 + r_{2,2} x_2 + r_{2,n} x_n \\
+a_1 &= r_{1,1} x_1 + r_{1,2} x_2 + \cdots + r_{1,n} x_n \\
+a_2 &= r_{2,1} x_1 + r_{2,2} x_2 + \cdots + r_{2,n} x_n \\
 & \;\; \vdots \\
-a_m &= r_{m,1} x_1 + r_{m,2} x_2 + r_{m,n} x_n
+a_m &= r_{m,1} x_1 + r_{m,2} x_2 + \cdots + r_{m,n} x_n
 \end{align*}
 ```
 with $x_j$ found being $\log_g(\ell_j)$.  So, we just need to solve this system!
@@ -767,10 +768,10 @@ while len(va) < pi_B:  # need pi_B elements
 
     gi = ZZ(g^a)  # our power of g
 
-    # we might need the valuations more than one:
+    # we might need the valuations more than once:
     #  - to check if gi is B-smooth, and
     #  - if B-smooth, to get the row of the matrix
-    # if gives the powers of each prime in list_l in the factorization of gi
+    # if gives the exponents of each prime in list_l in the factorization of gi
     valuations = [valuation(gi, l) for l in list_l]
 
     if gi == prod(l^val for l, val in zip(list_l, valuations)):  # is gi B-smooth?
@@ -823,7 +824,7 @@ In your [homework](#sec-hw9) you will write the code to obtain the *matrix of co
 But there is a problem: the coefficients (since they are all exponents) are in $\mathbb{Z}/(p-1)\mathbb{Z}$, which is not a *field* (like the real numbers or $\mathbb{F}_p$), so solving the system is not as straight forward.  But it still can be done, and here is the (vague) idea on how to do it:
 
 1) For each prime factor $q$ of $p-1$, we solve the system modulo $q$ (i.e., in the field $\mathbb{F}_q$, where our methods for solving systems work well).
-2) If $q^s$ is the largest power of $q$ dividing $p-1$, then we "lift" the solution we've found (modulo $q$) to a solution modulo $q^n$.  (The method to do this is similar to {prf:ref}`th-hl-sqrt-odd` or {prf:ref}`th-hl-sqrt-2`.)
+2) If $q^s$ is the largest power of $q$ dividing $p-1$, then we "lift" the solution we've found (modulo $q$) to a solution modulo $q^s$.  (The method to do this is similar to {prf:ref}`th-hl-sqrt-odd` or {prf:ref}`th-hl-sqrt-2`.)
 3) We use the {prf:ref}`Chinese Remainder Theorem <th-crt>` to "patch" these solutions to a solution modulo $p-1$.  More precisely, if $p-1 = q_1^{s_1} q_2^{s_2} \cdots q_t^{s_t}$, and if we've obtained $x_i \equiv b_{i,j} \pmod{q_j^{s_j}}$ for $j = 1, 2, \ldots, t$, solving
 ```{math}
 \begin{align*}
@@ -838,8 +839,26 @@ x_i &\equiv b_{i,t} \pmod{q_t^{s_t}}
 
 :::{important}
 
-Step 1 might be difficult!  So, with ElGamal we want $p-1$ to not have small prime factors other than $2$, to make this process as difficult as possible.  Again, the ideal is to have $(p-1)/2$ to be prime.
+Constructing the matrix of coefficients is time consuming!  So, with ElGamal we want $p-1$ to not have small prime factors other than $2$, to make this process as difficult as possible.  Again, the ideal is to have $(p-1)/2$ to be prime.
 :::
+
++++
+
+### Adapting it to Break the ElGamal Cryptosystem
+
+In the ElGamal cryptosystem, instead of taking the base of the discrete log to be a primitive root, we take it to be an element of large prime order, say $q$.  The process above *needs* $g$ to be a primitive element, so we can find $\log_g(\ell_i)$ for $i$.  (If $g$ is not a primitive root, these discrete logs might not exist!)  But we can easily adapt our method to this situation.
+
+If $|g_1| = q$ and we want to compute $\log_{g_1}(h)$, we first find a primitive root $g$.  In the most common case, when $q = (p-1)/2$, we have a special method, which was part of [Homework 3](sec-hw3): it suffices to try random elements in $\mathbb{F}_p^{\times}$ different from $1$ and $-1$ until we have one whose the $q$-th power is not $1$.  This element will be a primitive root.  Since there is a $50\%$ change that this random element will be a primitive root, this process should take only a few tries.
+
+Then, using the index calculus method, we compute $\log_g(g_1)$ and $\log_g(h)$.  Then, we have that $\log_{g_1}(h) = \log_g(h) / \log_g(g_1)$.  This is just the change of base formula for logs, but we can verify it directly:
+
+\begin{align*}
+g_1^{\log_g(h)/\log_g(g_1)}
+&={\left( g^{\log_g(g_1)} \right)}^{\log_g(h)/\log_g(g_1)} \\
+&={\left(g^{\log_g(g_1)/\log_g(g_1)} \right)}^{\log_g(h)} \\
+&=g^{\log_g(h)} \\
+&=h.
+\end{align*}
 
 
 :::{note}
