@@ -556,7 +556,7 @@ Note that this $50\%$ change of finding a factor when [](#eq-diff_sqrs) is satis
 
 ### Example
 
-We will discuss the *Relation Building* process in a [future section](sec-relation_building).  The *GCD Computation* is straight forward.  So, here we will illustrate how the *Elimination* process works, through an example.
+We will discuss the *Relation Building* process in a [future section](#sec-relation_building).  The *GCD Computation* is straight forward.  So, here we will illustrate how the *Elimination* process works, through an example.
 
 Suppose that the *Relation Building* process gave us the following $11$-smooth $c_i$'s:
 ```{math}
@@ -982,8 +982,6 @@ Here is a table to give you an idea of the size of $L(N)$ and $L(N)^{\sqrt{2}}$:
 
 :::{table} Sizes of $L(N)$ and $L(N)^{\sqrt{2}}$ compared to $N$.
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-b_smooth_sizes
 
 | $N$        | $L(N)$       | $L(N)^{\sqrt{2}}$ |
@@ -999,8 +997,6 @@ Or, in terms of the number of digits
 
 :::{table} Numer of digits of $L(N)$ and $L(N)^{\sqrt{2}}$ compared to $N$.
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-b_smooth_sizes_digits
 
 | $\log_{10}(N)$ | $\log_{10}(L(N))$ | $\log_{10}(L(N)^{\sqrt{2}})$ |

@@ -46,7 +46,6 @@ To distinguish the encoded text from the real one, we will use *lowercase* lette
 ```{table} Example of Caesar Cipher
 :name: tb-cc
 :align: center
-:width: 70%
 
 | **Original** | **Encrypted** |   | **Original** | **Encrypted** |
 |-------------:|:--------------|---|-------------:|:--------------|
@@ -127,8 +126,6 @@ But, there is a clear weakness to this method: it is susceptible to a *statistic
 
 ```{table} 100 Most Common Words in English
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-common_words
 
 | Rank | Word |   | Rank | Word  |   | Rank | Word   |   | Rank | Word    |
@@ -170,8 +167,6 @@ One can also look for the most common individual letters.  Here is a table with 
 
 ```{table} Frequency of Letters in English (Alphabetical)
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-freq_letters_a
 
 | Letter | Frequency |   | Letter | Frequency |
@@ -197,8 +192,6 @@ Here is the same table, but sorted by frequency:
 
 ```{table} Frequency of Letters (by Frequency)
 :align: center
-:widths: auto
-:width: 100 %
 :name: label
 
 | Letter | Frequency |   | Letter | Frequency |
@@ -224,8 +217,6 @@ And here are the frequencies of the [most frequent *bigrams*](https://en.wikiped
 
 ```{table} Most Frequent Bigrams
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-bigrams
 
 | Bigram | Frequency |   | Bigram | Frequency |   | Bigram | Frequency |
@@ -265,8 +256,6 @@ Here is the ASCII table of character/values:
 
 ```{table} ASCII Table
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-ascii
 
 | Decimal Value | Character                    |   | Decimal Value | Character |   | Decimal Value | Character |   | Decimal Value | Character |
@@ -1005,8 +994,6 @@ An alternative would be to permute all the *bigrams*, like
 
 ```{table} Example of Bigram Permutation
 :align: center
-:widths: auto
-:width: 100 %
 
 | Original | Encrypted |
 |----------|-----------|

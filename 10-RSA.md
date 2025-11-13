@@ -279,7 +279,7 @@ In your [homework](#sec-hw6) you will write functions to generate keys, and to e
 
 :::{note}
 
-The RSA is still currently used, but has been mostly superseded by [elliptic curve cryptography](sec-ec-mve-crypto), which we will discuss later.
+The RSA is still currently used, but has been mostly superseded by [elliptic curve cryptography](#sec-ec-mve-crypto), which we will discuss later.
 :::
 
 +++

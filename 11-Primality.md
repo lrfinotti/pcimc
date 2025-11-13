@@ -397,7 +397,6 @@ The theorem above is stated using Calculus, but what is basically says is that, 
 :::{table} $\pi(x)$ versus $x/\log(x)$ for Large $x$
 :name: tb-pi
 :align: center
-:width: 70%
 
 | $n$       | $\pi(n)$               | $n / \log(n)$             |
 |-----------|------------------------|---------------------------|
@@ -495,8 +494,6 @@ This is a very reasonable improvement.  Can we do better if we add more primes t
 
 :::{table} Improvement Factors by Avoiding Primes Up to $p_k$
 :align: center
-:widths: auto
-:width: 100 %
 :name: tb-impr
 
 | $p_k$      | Improvement Factor (Approximate) |
