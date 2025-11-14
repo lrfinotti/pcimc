@@ -794,7 +794,7 @@ So, given an elliptic curve $E / \mathbb{F}_p$, how many points do we have in $E
 
 Of course, since there are $p^2$ pairs $(x, y)$ with $x, y \in \mathbb{F}_p$, then we have $|E(\mathbb{F}_p)|  \leq p^2 + 1$, accounting for all possible pairs, plus the extra point $\mathcal{O}$ at infinity.  But, of course, this bound is too large.
 
-Before we improve it, remember the following proposition form our [study of squares in $\mathbb{F}_p$](sec:sqrt_mod_p):
+Before we improve it, remember the following proposition form our [study of squares in $\mathbb{F}_p$](#sec:sqrt_mod_p):
 
 :::{prf:proposition}
 :label: pr-squares_gen-2

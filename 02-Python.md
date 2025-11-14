@@ -2198,10 +2198,6 @@ while <condition>:
 Let's find the first integer greater than or equal to $1{,}000{,}000$ divisible by $2{,}776$ (in a not very smart way):
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 res = 10^6  # start with 10^6
 while (res % 2776) != 0:  # % is for remainder!
     res += 1  # if it is not divisible, try next one
@@ -2224,10 +2220,6 @@ In this case the loop runs until we manually break out of it with the keyword `b
 Here, though, is a smarter way (using math, rather than brute force) to accomplish the same:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 # remember that // is the quotient, so the fraction rounded down
 2776 * (1000000 // 2776 + 1)
 ```
@@ -2235,20 +2227,12 @@ jupyter:
 Note that `//` give the quotient of the long division.  But note it would not work if the division were exact.  Here is a way when we want to the first divisor *greater than or equal to* $1{,}000{,}000$:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 2776 * ceil(1000000 / 2776)
 ```
 
 As another example of using `while`, let's add the first $100$ composite (i.e., non-prime) numbers greater than or equal to $20$:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 total = 0  # result
 count = 0  # number of composites so far
 number = 20  # number to be added if composite
@@ -2791,30 +2775,18 @@ This is not a big deal and I probably won't use it here (as it is more complicat
 Primality test:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 is_prime(7)
 ```
 
 Factorization:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 factor(79462756279465971297294612)
 ```
 
 Next prime after $1{,}000{,}000$:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 next_prime(1_000_000)
 ```
 
@@ -2832,28 +2804,16 @@ next_prime(7)
 List of primes greater than 10 and less than (and *not* equal to) 100:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 prime_range(10, 100)
 ```
 
 Note that this actually creates the *list*.  To have something like `range`, which is better for iterations, use `primes`:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 primes(100)
 ```
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 list(primes(100))
 ```
 
@@ -2875,10 +2835,6 @@ You can think of `Primes()` as the "ordered" set of all primes.
 As another example, here is the sum of all primes less than $100$ that when divided by 4 have remainder 1:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 res = 0
 for p in primes(100):
     if p % 4 == 1:
@@ -2889,10 +2845,6 @@ print(res)
 Here is an alternative (and better) way, showing the "if" construct inside a list comprehension:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 sum([p for p in primes(100) if p % 4 == 1])
 ```
 
@@ -2913,10 +2865,6 @@ sum(p for p in primes(100) if p % 4 == 1)
 Here is the sum of the *first* $100$ primes that have remainder $1$ when divided by $4$, using a `while` loop:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 res = 0  # result
 count = 0  # number of primes
 p = 2  # current prime
@@ -2931,37 +2879,21 @@ print(res)
 List of divisors and prime divisors:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 a = 2781276
 divisors(a)
 ```
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 prime_divisors(a)
 ```
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 factor(a)
 ```
 
 Note that despite the formatted output, `factor` gives a "list" of prime factors and powers.  This means that `factor` gives a list of pairs, and each pair contains a prime and its corresponding power in the factorization:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 for p, n in factor(100430):  # note the double loop variables!
     print(f"{p}^{n}")
 ```
@@ -2973,10 +2905,6 @@ factor(100430)
 Let's find the number of primes less than some given number `a`:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 a = 10_000_000
 ```
 
@@ -2989,10 +2917,6 @@ Let's time it as well, by adding `%%time` on top of the code cell.  But before d
 Now, let's time the computation:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%time
 count = 0
 for n in xsrange(a):
@@ -3004,10 +2928,6 @@ print(count)
 A better way:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%time
 len(prime_range(a))
 ```
@@ -3043,18 +2963,10 @@ print(count)
 Or, the best way, is to use Sage's own `prime_pi`:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 prime_pi?
 ```
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%time
 prime_pi(a)
 ```
@@ -3066,10 +2978,6 @@ prime_pi(a)
 Let's plot this function, usually denoted by $\pi(x)$, which is the number of primes less than or equal to $x$, from $0$ to $100$.
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 p1 = plot(prime_pi, 0, 100)
 show(p1)
 ```
@@ -3097,10 +3005,6 @@ There are some aspects of integers in Sage that are worth observing.
 Sage has its own integer class/type:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 parent(1)
 ```
 
@@ -3109,10 +3013,6 @@ These have properties are useful in mathematics and number theory in particular,
 On the other hand, Sage also uses at times these Python integers:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 for i in range(1):
     print(parent(i))
 ```
@@ -3140,18 +3040,10 @@ The problem here is that the Python integer class `int` does not have the `.is_s
 One solution is to convert the Python integer to a Sage integer:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 ZZ  # a shortcut for the class of Sage integers
 ```
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 for i in range(1):
     print(parent(ZZ(i)))
 ```
@@ -3163,10 +3055,6 @@ Again, Sage has its own `srange` and `xsrange` for loops over Sage integers, wit
 So, in practice, it is probably better to use `xsrange` instead of `srange` whenever we do not just need a list:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 [x for x in xsrange(101) if x.is_square()]
 ```
 
@@ -3285,10 +3173,6 @@ derivative(ln(x^2)/(x + 1), x)
 Sage can even print it nicely:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 derivative(ln(x^2)/(x+1), x)
 ```
 
@@ -3513,10 +3397,6 @@ Sage comes with and allow you to use other programs within the notebooks.  You m
 Here is [GP/Pari](https://pari.math.u-bordeaux.fr/), a good program for Number Theory, which comes with Sage:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%gp
 isprime(101)
 ```
@@ -3528,10 +3408,6 @@ isprime(101)
 **If you have it installed in your computer** (like me), you can also call [Magma](http://magma.maths.usyd.edu.au/magma/), which is a very good (but expensive) Number Theory software:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%magma
 IsPrime(101)
 ```
@@ -3539,10 +3415,6 @@ IsPrime(101)
 You can render HTML:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%html
 We <b>can</b> use <em>HTML</em> to print text!
 ```
@@ -3550,10 +3422,6 @@ We <b>can</b> use <em>HTML</em> to print text!
 You can call pure Python:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%python3
 print(2/3)
 ```
@@ -3561,10 +3429,6 @@ print(2/3)
 You can run a *shell command*.  For instance, this list the files ending with ``.ipynb`` (Jupyter notebooks) in the directory I'm running Sage:
 
 ```{code-cell} ipython3
----
-jupyter:
-  outputs_hidden: false
----
 %%!
 ls  *.ipynb
 ```

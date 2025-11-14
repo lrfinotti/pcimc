@@ -154,8 +154,9 @@ Similarly, one can also adapt the ElGamal Cryptosystem to produce a digital sign
 1) **Set up:**
     1) Samantha chooses (or copies) and publishes a large prime $p$ and a primitive root $g \in \mathbb{F}_p^{\times}$, i.e., $g$ has order $p-1$.
     2) Samantha chooses a *private* key $a \in \{1, 2, 3, \ldots, p-2\}$ and publishes $A = g^a$ (in $\mathbb{F}_p$).
-2) **Signing:** To sign a document $D$ (a numbers between $2$ and $p-1$):
-   1) Samantha chooses a *random* *ephemeral* key (i.e., a random key to be discarded after a single use) $k$.
+    3) Samantha publishes $(p, g, A)$.
+2) **Signing:** To sign a document $D$ (a number between $2$ and $p-2$ or in $\mathbb{Z}/(p-1)\mathbb{Z}$):
+   1) Samantha chooses a *random* *ephemeral* key (i.e., a random key to be discarded after a single use) $k$ relatively prime to $p-1$.
    2) Samantha computes
       - $S_1 = g^k$ in $\mathbb{F}_p$,
       - $S_2=(D - a S_1)k^{-1}$ in $\mathbb{Z}/(p-1)\mathbb{Z}$.
