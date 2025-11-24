@@ -6,11 +6,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.2
+    jupytext_version: 1.18.1
 kernelspec:
-  name: sage-10.7
   display_name: SageMath 10.7
   language: sage
+  name: sage-10.7
 ---
 
 # About this Book
@@ -27,6 +27,8 @@ kernelspec:
 ## Introduction
 
 This book is an introduction to the main mathematical and computational ideas in cryptography.  It is heavily based on selected sections of [An Introduction to Mathematical Cryptography](https://link.springer.com/chapter/10.1007/978-1-4939-1711-2_7), by Jeffrey Hoffstein, Jill Pipher, and Joseph H. Silverman, which is an excellent introduction to mathematical cryptography.  In fact, we strongly recommend the more mathematically inclined readers to use that book in addition to (or perhaps even instead of) this present one.  This book does not go nearly as deep in the math, but focus more in computations and applications.  For example, we might just give computational evidence that some mathematical statement is true, rather than giving an actual proof.  We do prove the easier statements, though, and although these could be skipped by the reader with less interest in the mathematics, we urge them to at least try read them, even if only superficially enough to have a general idea of why the statement is true.
+
+For the last chapter on the [Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard), which is not covered in the previous reference, our main source was Trappe and Washington's [Introduction to Cryptography and Coding Theory](https://www.pearson.com/en-us/subject-catalog/p/introduction-to-cryptography-with-coding-theory/P200000006384/9780135260166), another excellent book.
 
 This book was written to serve as a text book for [CYBR 201 - Introduction to Cryptography and Data Protection](https://catalog.utk.edu/content.php?filter%5B27%5D=CYBR&filter%5B29%5D=201&filter%5Bkeyword%5D=&filter%5B32%5D=1&filter%5Bcpage%5D=1&cur_cat_oid=54&expand=&navoid=11523&search_database=Filter#) at the [University of Tennessee](https://www.utk.edu/), which the author proposed and developed.
 
@@ -54,7 +56,8 @@ The main goal it to cover the following applications:
 2) the [ElGamal Cryptosystem](#sec-elgamal),
 3) the [RSA Cryptosystem](#sec-rsa),
 4) the [RSA](#sec-rsa-ds), [ElGamal](#sec-elgamal-ds), [DSA](#sec-dsa) digital signatures,
-5) and [elliptic curve](#sec-ec) [cryptography](#sec-ec_crypto) and [digital signature](#sec-ec_DSA).
+5) [elliptic curve](#sec-ec) [cryptography](#sec-ec_crypto) and [digital signature](#sec-ec_DSA),
+6) and the [Advanced Encryption Standard (AES)](#sec-aes).
 
 We will also discuss the main methods of attack to these, by discussing efficient methods for factorization and computing [discrete logs](#sec-dl), such as:
 
@@ -79,7 +82,8 @@ To properly cover this topics, we need to cover some basic [Number Theory](#ch-n
 10) [Quadratic Reciprocity](#sec-quad_rec),
 11) [Square Roots Modulo $m$](#ch-sqrt_zm),
 12) [Elliptic Curves](#sec-ec),
-13) and related computational problems.
+13) [Finite Fields](#sec-finite-fields),
+14) and related computational problems.
 
 We will also have a very practical approach when covering this theory.  Although we will provide proofs to the simpler results, we often will just demonstrate statements with some concrete computations.  Concrete examples will also be provided to illustrate the statements.  Moreover, the computations will always be done with the help of [Sage](https://www.sagemath.org/).  Hence, although our goal is to illustrate the importance of mathematics in cryptography, we do not require any higher-level background in mathematics.
 
@@ -147,7 +151,7 @@ His research interests include liftings of [algebraic curves](https://en.wikiped
 
 ## Acknowledgments
 
-The book [An Introduction to Mathematical Cryptography](https://link.springer.com/chapter/10.1007/978-1-4939-1711-2_7), by Jeffrey Hoffstein, Jill Pipher, and Joseph H. Silverman, was the main resource for this book, along with class notes from the author on a course based in that book.
+The book [An Introduction to Mathematical Cryptography](https://link.springer.com/chapter/10.1007/978-1-4939-1711-2_7), by Jeffrey Hoffstein, Jill Pipher, and Joseph H. Silverman, was the main resource for this book, along with class notes from the author on a course based in that book.  The book [Introduction to Cryptography and Coding Theory](https://www.pearson.com/en-us/subject-catalog/p/introduction-to-cryptography-with-coding-theory/P200000006384/9780135260166) by Wade Trappe and Lawrence C. Washington was the main source for the last chapter.
 
 This book was produced using [Jupyter notebooks](https://jupyter.org/) and [Jupyter Book](https://jupyterbook.org/en/stable/intro.html).  [MyST Markdown](https://mystmd.org/) (and [LaTeX](https://www.latex-project.org/)) were used to type and render the text.  The computations were done with [Sage](https://www.sagemath.org/).
 

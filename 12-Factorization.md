@@ -5,7 +5,7 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.3
+    jupytext_version: 1.18.1
 kernelspec:
   name: sage-10.7
   display_name: SageMath 10.7
@@ -669,7 +669,7 @@ How could we solve the system in Sage?  Let's first enter the $c_i$'s as a list 
 list_c = [3 * 5^2 * 7^3 * 11, 3 * 5^5 * 11, 5 * 7 * 11^3]
 ```
 
-Now we need to create a [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) for our system.  A matrix is simply a "table" containing the coefficients of the variable for the system.  For example, here is our original system
+Now we need to create a [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) for our system.  A matrix is simply a "table" containing the coefficients of the variable for the system.  (More details about matrices can be found in the later section [Matrices](#sec-matrices).)  For example, here is our original system
 
 ```{math}
 \begin{align*}

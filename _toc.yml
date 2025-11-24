@@ -21,6 +21,7 @@ parts:
     - file: 14-Quad_Sieve_Index_Calc
     - file: 15-Digital_Signatures
     - file: 16-Elliptic_Curves
+    - file: 17-AES
   - caption: Endmatter
     chapters:
-    - file: 17-Homework
+    - file: 18-Homework

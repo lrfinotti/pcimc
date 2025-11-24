@@ -7,9 +7,9 @@ jupytext:
     format_version: 0.13
     jupytext_version: 1.18.1
 kernelspec:
+  name: sage-10.7
   display_name: SageMath 10.7
   language: sage
-  name: sage-10.7
 ---
 
 # Quadratic Sieve and Index Calculus

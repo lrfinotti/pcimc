@@ -331,7 +331,7 @@ B = g^b
 B
 ```
 
-+++ {"user_expressions": [{"expression": "A", "result": {"status": "ok", "data": {"text/plain": "99773"}, "metadata": {}}}, {"expression": "B", "result": {"status": "ok", "data": {"text/plain": "58088"}, "metadata": {}}}]}
++++ {"user_expressions": [{"expression": "A", "result": {"status": "ok", "data": {"text/plain": "90497"}, "metadata": {}}}, {"expression": "B", "result": {"status": "ok", "data": {"text/plain": "46491"}, "metadata": {}}}]}
 
 So, now Alice sends Bob $A$, i.e., {eval}`A`, and Bob sends Alice $B$, i.e., {eval}`B`, while keeping $a$ and $b$ for themselves.
 
@@ -558,10 +558,10 @@ The problem with these new methods is that most of them are based in newer mathe
 
 :::{important}
 
-None of the encryption methods discussed in this book is quantum-safe!
+None of the *publick-key* encryption methods discussed in this book is quantum-safe!  Only the [Advanced Encryption Standard (AES)](#sec-aes) covered here is quantum-safe, but it is not a public-key cryptosystem (the same key is used for both encryption and decryption), and therefore is usually used along with one for key exchange.
 :::
 
-Even then, we believe that the ideas introduced here work as good introduction to the ideas of cryptography in general, independent of the particular methods.
+Even then, we believe that the ideas introduced here work as a good introduction to the ideas of cryptography in general, independent of the particular methods.
 
 +++
 
@@ -627,12 +627,20 @@ Remember that Python/Sage has functions for conversions:
 As an example, say you want to convert the text `cat` to a number to encode.  Each character in a number between $0$ and $127$, as we can see from the table.  We have:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 ord('c'), ord('a'), ord('t')
 ```
 
 We now need to put these individual numbers together into a single number *in a unique and reversible way*.  One idea is to use the numbers obtained to build a number in base $128$:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 m = 99 + 97 * 128 + 116 * 128^2
 m
 ```
@@ -642,6 +650,10 @@ We can then use ElGamal (or another cryptosystem) to encode this number!
 Now when Alice decodes the encoded number, she will get this $m$ back and needs to recover the text from it.  For that, she looks at its digits in base $128$, and use these digits to get the characters back:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 v = 1913059.digits(base=128)
 v
 ```
@@ -649,6 +661,10 @@ v
 Then, she converts the "digits" (numbers between $0$ and $127$) back to characters using `chr`:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 chr(99) + chr(97) + chr(116)
 ```
 
@@ -687,6 +703,10 @@ Now, let's write these conversions as functions.  We will have a parameter `smal
 Now, let's make these into functions:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 def string2number(string, small=True):
     """
     Converts a string to its numerical representation in either base 26 (lowercase letters only) or
@@ -726,6 +746,10 @@ def string2number(string, small=True):
 Now decoding:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 def number2string(number, small=True):
     """
     Converts a number to its string representation in either base 26 (lowercase letters only) or
@@ -752,12 +776,20 @@ def number2string(number, small=True):
 So, if we want to convert "Luis is the best professor ever!", we do:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 string2number("Luis is the best professor ever!")
 ```
 
 To recover the original:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 number2string(4069000240540552872126375355100619523)
 ```
 
@@ -781,6 +813,10 @@ For instance, let's say that we want to encrypt `Luis is the best professor ever
 So if were working modulo this $p$, the numerical value would be changed when reducing modulo $p$:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 p = 24778948499
 n = string2number("Luis is the best professor ever!")
 print(f"The original number is {n}, but modulo p it is {n % p}.")
@@ -789,6 +825,10 @@ print(f"The original number is {n}, but modulo p it is {n % p}.")
 In $\mathbb{F}_p$ the original number would be lost, and we would only have its reduction.  But decoding this reduction gives us gibberish:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 number2string(n % p)
 ```
 
@@ -797,6 +837,10 @@ How do we fix this issue when the number we are trying to encrypt is larger than
 We do that by writing the number in the base $m$, where $m$ is the modulus!
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 v = n.digits(base=p)
 v
 ```
@@ -812,6 +856,10 @@ res, number2string(res)
 Or, computing consecutive powers more efficiently:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 base = p
 res = 0
 factor = 1

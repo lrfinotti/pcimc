@@ -5,7 +5,7 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.3
+    jupytext_version: 1.18.1
 kernelspec:
   display_name: SageMath 10.7
   language: sage
@@ -184,7 +184,7 @@ This means that when finding $d$ to find the $e$-th root of $c$ (as in {prf:ref}
 
 :::{prf:proof}
 
-By {prf:ref}`th-order_pq`, if $c$ is a unit, then we have that $c^{(p-1)(q-1)/g} = 1$, so by {prf:ref}`pr-power_eq_1-2`, we have that $c^{ed} = c^1 = c$.  If $c$ is not a unit, i.e., if $c=p$ or $c=q$, then an argument similar to one the in the proof of [](#prop-root_mod_pq), where we look at congruences modulo $p$ and $q$ separately, gives the result.  Hence, if $x = c^d$, then $x^e = c^{de} = c$.
+By {prf:ref}`th-order_pq`, if $c$ is a unit, then we have that $c^{(p-1)(q-1)/g} = 1$, so by {prf:ref}`pr-power_eq_1-2`, we have that $c^{ed} = c^1 = c$.  If $c$ is not a unit, i.e., if $c=p$ or $c=q$, then an argument similar to one the in the proof of {prf:ref}`prop-root_mod_pq`, where we look at congruences modulo $p$ and $q$ separately, gives the result.  Hence, if $x = c^d$, then $x^e = c^{de} = c$.
 :::
 
 
