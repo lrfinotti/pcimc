@@ -5,7 +5,7 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.2
+    jupytext_version: 1.18.1
 kernelspec:
   display_name: SageMath 10.7
   language: sage
@@ -36,6 +36,22 @@ For a long time it was an area of with little concrete applications.  [G. H. Har
 But with the advent of computers, Number Theory has found many applications, and one the most notable is cryptography.
 
 We will then spend sometime learning some of the basics of Number Theory (with a very concrete and computational approach) before we start with the applications.
+
++++
+
+## Bibliography
+
++++
+
+Although we will introduce all the necessary topics in number theory, there are many good resources for the reader interested in learning more about this beautiful and important subject.  Here are some good introductory texts:
+
+1) William Stein's [Elementary Number Theory](https://wstein.org/ent/): besides providing an excellent introduction to the theory, topics are often illustrated with computations in Sage.  (Stein was the creator of Sage!)  It makes a very good "companion" to this text.  (It is also freely available.)
+
+2) Niven, Zuckerman, and Montgomery's [An Introduction to the Theory of Numbers](https://www.amazon.com/Introduction-Theory-Numbers-Ivan-Niven/dp/0471625469): a classic and also a great introduction.
+
+3) Kenneth Rosen's [Elementary Number Theory and It's Applications](https://www.pearson.com/en-us/subject-catalog/p/elementary-number-theory/P200000007112/9780135696897): another good introduction.  It also contains applications to cryptography.
+
+4) Kenneth Ireland and Michael Rosen's [A Classical Introduction to Modern Number Theory](https://link.springer.com/book/10.1007/978-1-4757-2103-4): a more advanced book, but it does start with the basics.  It is very well written and provided many good exercises.
 
 +++
 

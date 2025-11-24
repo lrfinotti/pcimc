@@ -192,10 +192,10 @@ So, the remainder is $3$!
 
 +++
 
-```{prf:example}
+:::{prf:example}
 
 What is the remainder of $13^{1{,}000{,}000{,}000}$ when divided by $7$?
-```
+:::
 
 We can again think in terms of congruences and we are asking for a number between $0$ and $6$ congruent to $13^{1{,}000{,}000{,}000}$ modulo $7$. And again, by {prf:ref}`th-ar_prop_congr`, we can replace $13$ by its residue modulo $7$ in a congruence, and clearly $13 = 7 \cdot 1 + 6$, so we have
 ```{math}
@@ -523,6 +523,7 @@ It also knows that the elements, like their $1$'s, are different:
 Mod(1, 3) == Mod(1, 4)
 ```
 
+(ssec-finite-fields)=
 ### $\mathbb{Z}/p\mathbb{Z}$ and $\mathbb{F}_p$ in Sage
 
 +++

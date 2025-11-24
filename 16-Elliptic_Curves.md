@@ -198,7 +198,7 @@ A few questions are raised from this process, though:
 
 Let's answer the first two questions under the assumption that $P \neq Q$.  Suppose that $P = (x_1, y_1)$ and $Q = (x_2, y_2)$ are on the same vertical line, i.e., $x_1 = x_2$, but $y_1 \neq y_2$. Since the equation of the curve is $y^2 = x^3 + ax + b$, we have that $y_1$ and $y_2$ are the *only* solutions of $y^2 = x_1^3 + ax_1 + b$, since the solutions are $y = \pm \sqrt{x_1^3 + a x_1 + b}$.  In particular, we have that $y_2 = - y_1$.  Then, the line passing through $P$ and $Q$ does *not* have a third point of intersection!
 
-But assuming that $P \neq Q$ and they are not on the same vertical line, i.e., $y_1 \neq y_2$, let's try to find the third point.  The line through $P$ and $Q$ is given by
+But assuming that $P \neq Q$ and they are not on the same vertical line, i.e., $x_1 \neq x_2$, let's try to find the third point.  The line through $P$ and $Q$ is given by
 ```{math}
 y = \left(\frac{y_2-y_1}{x_2-x_1}\right)(x - x_1) + y_1 = \left(\frac{y_2-y_1}{x_2-x_1}\right) x + \left(y_1 - \left(\frac{y_2-y_1}{x_2-x_1}\right) x_1 \right).
 ```
@@ -665,7 +665,7 @@ One can verify then, that the points on elliptic curve $E$ have the following pr
 1) **Commutativity:** If $P, Q \in E$, then $P + Q = Q + P$.
 2) **Associativity:** If $P, Q, R \in E$, then $(P + Q) + R = P + (Q + R)$.
 3) **Neutral Element:** There is an element $\mathcal{O} \in E$ such that for any $P \in E$ we have $P + \mathcal{O} = \mathcal{O} + P = P$.
-4) **Inverse Element:** For any element $P \in E$, there is some element $-E \in E$ such that $E + (-E) = (-E) + E = \mathcal{O}$.
+4) **Inverse Element:** For any element $P \in E$, there is some element $-P \in E$ such that $E + (-E) = (-E) + E = \mathcal{O}$.
 
 :::{note}
 
@@ -685,7 +685,7 @@ It's very easy to check Commutativity, Neutral Element, and Inverse Element prop
 Note that if $p$ is prime, then $\mathbb{F}_p^{\times}$ has similar properties with respect to the *product*:
 
 1) **Commutativity:** If $a, b \in \mathbb{F}_p^{\times}$, then $a \cdot b = b \cdot a$.
-2) **Associativity:** If $a, b, b \in \mathbb{F}_p^{\times}$, then $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+2) **Associativity:** If $a, b, c \in \mathbb{F}_p^{\times}$, then $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
 3) **Neutral Element:** There is an element $1 \in \mathbb{F}_p^{\times}$ such that for any $a \in \mathbb{F}_p^{\times}$ we have $a \cdot 1 = 1 \cdot a = a$.
 4) **Inverse Element:** For any element $a \in \mathbb{F}_p^{\times}$, there is some element $a^{-1} \in \mathbb{F}_p^{\times}$ such that $a \cdot a^{-1} = a^{-1} \cdot a = 1$.
 
@@ -701,9 +701,9 @@ Note that with the [ElGamal Cryptosystem](#sec-elgamal) or [DSA](#sec-dsa), one 
 
 ### Order of an Element
 
-Remember that for some $a \in \mathbb{F}_p^{\times}$, the *order* of $a$, denoted by $|a|$, is the smallest positive power $k$ such that $a^k = 1$.  In other words, is the smallest number of times we *multiply* $a$ by itself to get the *neutral element* $1$.
+Remember that for some $a \in \mathbb{F}_p^{\times}$, the *order* of $a$, denoted by $|a|$, is the smallest positive exponent $k$ such that $a^k = 1$.  In other words, is the smallest number of times we *multiply* $a$ by itself to get the *neutral element* $1$.
 
-We can generalize this for any group, with the care of replacing the multiplication by the corresponding operation.  In the case of an elliptic curve, the order of a point $P$, also denoted as $|P|$, is the smallest number of times we *add* $a$ to itself to get the *neutral element* $\mathcal{O}$.  In other words, is the smallest $k$ such that $k \cdot P = \mathcal{O}$.  (Note how taking a power $k$ became multiplying by $k$ when the operation changed from multiplication to addition!)
+We can generalize this for any group, with the care of replacing the multiplication by the corresponding operation.  In the case of an elliptic curve, the order of a point $P$, also denoted as $|P|$, is the smallest number of times we *add* $a$ to itself to get the *neutral element* $\mathcal{O}$.  In other words, is the smallest positive integer $k$ such that $k \cdot P = \mathcal{O}$.  (Note how taking a $k$-th power became multiplying by $k$ when the operation changed from multiplication to addition!)
 
 For elliptic curves, this number does not always exits, in which case we say that $P$ has *infinite order*, and write $|P| = \infty$.  So, this means that we never get $\mathcal{O}$ by adding $P$ to itself.
 
@@ -909,7 +909,7 @@ To compute $n \cdot P$, where $P$ is a point on an elliptic curve:
 1) Write $n$ in base $2$, i.e.,
 
 ```{math}
-n = n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots n_r 2^r
+n = n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots + n_r \cdot 2^r
 ```
    with $n_i \in \{0, 1\}$.  (Note that $r = \lfloor \log_2(n) \rfloor$.)
 
@@ -918,10 +918,10 @@ n = n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots n_r 2^r
    \begin{align*}
     P_0 &= P\\
     P_1 &= 2P_0\\
-    P_2 &= 2P_1\\
-    P_3 &= 2P_2\\
+    P_2 &= 2P_1 = 2^2 P_0\\
+    P_3 &= 2P_2 = 2^3 P_0\\
    &\;\;\vdots \\
-    P_r &= 2P_{r-1}.
+    P_r &= 2P_{r-1} = 2^r P_0.
    \end{align*}
    ```
    (Note that this gives a total of $r$ sums, one for each doubling.)
@@ -929,7 +929,7 @@ n = n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots n_r 2^r
 3) Now we have
    ```{math}
    \begin{align*}
-    n \cdot P &= (n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots n_r 2^r) \cdot P \\
+    n \cdot P &= (n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots + n_r \cdot 2^r) \cdot P \\
     &= n_0 \cdot P + n_1 \cdot 2 \cdot P + n_2 \cdot 2^2 \cdot P + \cdots + n_r \cdot 2^r \cdot P \\
     &= n_0 \cdot P_0 + n_1 \cdot P_1 +n_2 \cdot P_2 + \cdots + n_r \cdot P_r.
    \end{align*}
@@ -937,7 +937,7 @@ n = n_0 + n_1 \cdot 2 + n_2 \cdot 2^2 + \cdots n_r 2^r
    (Note that the multiplications by $n_i$ do not require extra sums, since if $n_i$ is $0$, the summand $n_i \cdot P_i = \mathcal{O}$ and can be simply skipped, and if $n_i=1$, then $n_i \cdot P_i = P_i$.  Hence, this last step requires *at most* another $r$ sums.)
 :::
 
-As with fast powering, this method is quite efficient, requiring at most $2 \lfloor n \rfloor$ sums of points.
+As with fast powering, this method is quite efficient, requiring at most $2 \lfloor \log_2(n) \rfloor$ sums of points.
 
 +++
 
@@ -947,7 +947,7 @@ But there is an improvement we can make.  The idea is that computing the negativ
 
 Observe that
 ```{math}
-1 + 2 + 2^2 + \cdot + 2^s = 2^{s + 1} - 1.
+1 + 2 + 2^2 + \cdots + 2^s = 2^{s + 1} - 1.
 ```
 Indeed, if we let $S = 1 + 2 + 2^2 + \cdots + 2^s$, then $2S = 2 + 2^2 + 2^3 + \cdots + 2^{s+1}$.  Hence, $S = 2S - S = 2^{s+1} - 1$, as stated.
 
@@ -1022,7 +1022,7 @@ The following proposition helps us quantify the gains of these methods:
 
 Let $n$ be a positive integer and $k = \lfloor \log_2(n) \rfloor + 1$.  Then, we can write
 ```{math}
-n u_0 + u_1 \cdot 2 + u_2 \cdot 2^2 + \cdots + u_k \cdot 2^k, \qquad \text{with $u_i \in \{ 0, 1, -1 \}$,}
+n = u_0 + u_1 \cdot 2 + u_2 \cdot 2^2 + \cdots + u_k \cdot 2^k, \qquad \text{with $u_i \in \{ 0, 1, -1 \}$,}
 ```
 and at most $\lceil (k+1)/2 \rceil$ of the $u_i$'s different from zero.
 :::
@@ -1058,7 +1058,7 @@ We can now adapt the [Diffie-Hellman Key Exchange](#DH_key_exchange) to use elli
     - some elliptic curve $E/\mathbb{F}_p$ given by $y^2 = x^3 + ax + b$,
     - an element $P$ of $E(\mathbb{F}_p)$ of large order.
 2) Alice chooses a *secret* integer $n_A$, and Bob chooses a *secret* integer $n_B$.
-3) Alice computes $Q_A = n_a \cdot P$ and *publicly* sends the result $Q_A$ to Bob.  (So, $Q_A$ is known, but not the integer $n_A$ used to produce it.)  Similarly, Bob computes $Q_B = n_B \cdot P$ and *publicly* sends the result $Q_B$ to Alice.
+3) Alice computes $Q_A = n_A \cdot P$ and *publicly* sends the result $Q_A$ to Bob.  (So, $Q_A$ is known, but not the integer $n_A$ used to produce it.)  Similarly, Bob computes $Q_B = n_B \cdot P$ and *publicly* sends the result $Q_B$ to Alice.
 4) Alice computes $n_A \cdot Q_B$ and Bob computes $n_B \cdot Q_A$.  Both of these are equal to $(n_A n_B) \cdot P$ and that is their **shared key**.
 
 +++
@@ -1074,7 +1074,7 @@ Note that the points $Q_A$ and $Q_B$, which are public, and the shared key, both
     - some elliptic curve $E/\mathbb{F}_p$ given by $y^2 = x^3 + ax + b$,
     - an element $P$ of $E(\mathbb{F}_p)$ of large order.
 2) Alice chooses a *secret* integer $n_A$, and Bob chooses a *secret* integer $n_B$.
-3) Alice computes $Q_A = n_a \cdot P = (x_A, y_A)$ and *publicly* sends $x_A$ to Bob.  Similarly, Bob computes $Q_B = n_B \cdot P = (x_B, y_B)$ and *publicly* sends $x_B$ to Alice.
+3) Alice computes $Q_A = n_A \cdot P = (x_A, y_A)$ and *publicly* sends $x_A$ to Bob.  Similarly, Bob computes $Q_B = n_B \cdot P = (x_B, y_B)$ and *publicly* sends $x_B$ to Alice.
 4) Alice computes a square root $y_B'$ of $x_B^3 + a x_B + b$ and $n_A \cdot (x_B, y_B')$ and Bob computes a square root $y_A'$ of $x_A^3 + a x_A + b$ and $n_B \cdot (x_A, y_A')$.  The $x$-coordinates of both of these points are equal to the $x$-coordinate of $(n_A n_B) \cdot P$ and that is their **shared key**.
 
 +++

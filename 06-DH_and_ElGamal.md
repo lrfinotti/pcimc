@@ -557,10 +557,10 @@ The problem with these new methods is that most of them are based in newer mathe
 
 :::{important}
 
-None of the encryption methods discussed in this book is quantum-safe!
+None of the *publick-key* encryption methods discussed in this book is quantum-safe!  Only the [Advanced Encryption Standard (AES)](#sec-aes) covered here is quantum-safe, but it is not a public-key cryptosystem (the same key is used for both encryption and decryption), and therefore is usually used along with one for key exchange.
 :::
 
-Even then, we believe that the ideas introduced here work as good introduction to the ideas of cryptography in general, independent of the particular methods.
+Even then, we believe that the ideas introduced here work as a good introduction to the ideas of cryptography in general, independent of the particular methods.
 
 +++
 

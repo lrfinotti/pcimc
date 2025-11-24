@@ -851,7 +851,7 @@ In the ElGamal cryptosystem, instead of taking the base of the discrete log to b
 If $|g_1| = q$ and we want to compute $\log_{g_1}(h)$, we first find a primitive root $g$.  In the most common case, when $q = (p-1)/2$, we have a special method, which was part of [Homework 3](#sec-hw3): it suffices to try random elements in $\mathbb{F}_p^{\times}$ different from $1$ and $-1$ until we have one whose the $q$-th power is not $1$.  This element will be a primitive root.  Since there is a $50\%$ change that this random element will be a primitive root, this process should take only a few tries.
 
 Then, using the index calculus method, we compute $\log_g(g_1)$ and $\log_g(h)$.  Then, we have that $\log_{g_1}(h) = \log_g(h) / \log_g(g_1)$.  This is just the change of base formula for logs, but we can verify it directly:
-
+```{math}
 \begin{align*}
 g_1^{\log_g(h)/\log_g(g_1)}
 &={\left( g^{\log_g(g_1)} \right)}^{\log_g(h)/\log_g(g_1)} \\
@@ -859,7 +859,7 @@ g_1^{\log_g(h)/\log_g(g_1)}
 &=g^{\log_g(h)} \\
 &=h.
 \end{align*}
-
+```
 
 :::{note}
 
