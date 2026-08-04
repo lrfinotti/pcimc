@@ -1366,7 +1366,7 @@ E / \mathbb{F}_p : \; y^2 = x^3 +  32{,}122{,}457 \cdot x + 12{,}623{,}843.
 
 Our previous point $P$ did not have prime order, so we need a new point.  We shall use
 ```{math}
-G = G = E((14600094, 16940532))
+G = (14600094, 16940532)
 ```
 which has order $q = 2{,}388{,}559$.
 
