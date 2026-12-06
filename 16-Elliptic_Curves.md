@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.2
+    jupytext_version: 1.19.6
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  display_name: SageMath 10.9
   language: sage
+  name: sagemath
 ---
 
 # Elliptic Curves
@@ -460,7 +460,7 @@ Let $P$ and $Q$ be points on an elliptic curve with equation $y^2 = x^3 + ax + b
 2) If $Q = \mathcal{O}$, then $P + Q = P$.
 3) If $P = (x_1, y_1) \neq Q = (x_2, y_2)$:
    1) if $x_1=x_2$ (and so $y_1 \neq y_2$), then $P + Q = \mathcal{O}$;
-   2) if $y_1 \neq y_2$, then we use {prf:ref}`al-sum-notvert`.
+   2) if $x_1 \neq x_2$, then we use {prf:ref}`al-sum-notvert`.
 4) If $P = Q = (x_1, y_1)$:
    1) if $y_1 = 0$, then $P + Q = \mathcal{O}$;
    2) if $y_1 \neq 0$, then we use {prf:ref}`al-sum-vertnottwo`.
@@ -508,20 +508,21 @@ The point at infinity $\mathcal{O}$ is in $E(F)$ for *any* field $F$.
 
 As a simple example, if
 ```{math}
-E / \mathbb{F}_3 : \; y^2 = x^3 + 2x + 1
+E / \mathbb{F}_5 : \; y^2 = x^3 + 2x + 1
 ```
-then we can find $E(\mathbb{F}_3)$: we simply try all nine points in $(x, y)$, with $x, y \in \mathbb{F}_3$, and see which ones satisfy the equation.
+then we can find $E(\mathbb{F}_5)$: we simply try all twenty five points $(x, y)$, with $x, y \in \mathbb{F}_5$, and see which ones satisfy the equation.
 
 ```{code-cell} ipython3
-F3 = Zmod(3)
+F5 = Zmod(5)
 res = []
-for x, y in zip(F3, F3):
-    if y^2 == x^3 + 2*x + 1:
-        res.append((x, y))
+for x in F5:
+    for y in F5:
+        if y^2 == x^3 + 2*x + 1:
+            res.append((x, y))
 res
 ```
 
-So, $E(\mathbb{F}_3) = \{ (1, 1), (2, 2), \mathcal{O} \}$.
+So, $E(\mathbb{F}_3) = \{ (0, 1), (0, 4), (1, 2), (1, 3), (3, 2), (3, 3), \mathcal{O} \}$.
 
 +++
 
@@ -536,10 +537,6 @@ E / \mathbb{F}_{11}: \; y^2 = x^3 + 7x + 2
 ```{code-cell} ipython3
 E = EllipticCurve([Mod(7, 11), Mod(2, 11)])
 E
-```
-
-```{code-cell} ipython3
-E.random_point()
 ```
 
 One can verify that $(8, 3)$ and $(10, 4)$ are a points on this curve:
@@ -665,7 +662,7 @@ One can verify then, that the points on elliptic curve $E$ have the following pr
 1) **Commutativity:** If $P, Q \in E$, then $P + Q = Q + P$.
 2) **Associativity:** If $P, Q, R \in E$, then $(P + Q) + R = P + (Q + R)$.
 3) **Neutral Element:** There is an element $\mathcal{O} \in E$ such that for any $P \in E$ we have $P + \mathcal{O} = \mathcal{O} + P = P$.
-4) **Inverse Element:** For any element $P \in E$, there is some element $-P \in E$ such that $E + (-E) = (-E) + E = \mathcal{O}$.
+4) **Inverse Element:** For any element $P \in E$, there is some element $-P \in E$ such that $P + (-P) = (-P) + P = \mathcal{O}$.
 
 :::{note}
 
@@ -943,7 +940,7 @@ As with fast powering, this method is quite efficient, requiring at most $2 \lfl
 
 ### Ternary Expansion
 
-But there is an improvement we can make.  The idea is that computing the negative of a point is really fast, as we only need to change the sign of the $y$-coordinate.  So, we may consider sums of points of the for $d \cdot P$ with $d \in \{0, 1 -1\}$, instead of $d \in \{ 0, 1 \}$ only.
+But there is an improvement we can make.  The idea is that computing the negative of a point is really fast, as we only need to change the sign of the $y$-coordinate.  So, we may consider sums of points of the for $d \cdot P$ with $d \in \{0, 1, -1\}$, instead of $d \in \{ 0, 1 \}$ only.
 
 Observe that
 ```{math}
@@ -1000,7 +997,7 @@ Here is the actual algorithm:
 
 Given a positive integer $n$, obtain a list of zeros, ones, and negative ones, corresponding to the ternary expansion (as above) as follows:
 
-1) Get a list $t$ containing the binary expansion of $n$, with earlier entries corresponding to lower powers of $2$ and let $r$ be its length.
+1) Get a list $t$ containing the binary expansion of $n$, with earlier entries corresponding to lower powers of $2$ and let $r$ be the last valid index of $t$, i.e., one less than its length.
 2) Set $i \leftarrow 0$ (the index of the current element).
 3) While $i < r$:
    1) If the $i$-th element of $t$ (i.e., `t[i]`) is zero, set $i \leftarrow i + 1$, and skip the rest of the loop.  (In Python/Sage, the keyword `continue` can be used to skip the remaining of the body of a loop.)
@@ -1313,6 +1310,15 @@ You will implement the encryption/decryption process in your [homework](#sec-hw1
 Elliptic curve cryptography one of the most important *public-key* cryptosystems currently in use.  In practice, most of the time it is used to exchange keys for symmetric encryption algorithms, like the [Advanced Encryption Standard (AES)](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard).  The AES provides much faster encryption and decryption, with the drawback of being symmetric.  Although quite important, the AES is not as mathematically interesting as the cryptosystems discussed here, and not as exposed to attacks, since it is a "local process".  The security of the *key exchanges*, which are often done with elliptic curve cryptosystems, is the most exposed part of the process.
 :::
 
+
+:::{danger} Update
+In late 2026, the [National Security Agency (NSA)](https://www.nsa.gov/) issued a [press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) to accelerate the transition to [Post-Quantum Cryptography (PQC)](https://en.wikipedia.org/wiki/Post-quantum_cryptography), i.e., cryptosystems that would remain safe after more capable quantum computers are built.  In particular, this requires moving away from both RSA and elliptic curve cryptosystems.  So, in the near future, these might not be the most used methods of public-key cryptography anymore.  This at least partly motivate to advances in AI, which, with enough resources, can generate and test possible attacks in a pace that was until then unimaginable.
+
+Since the new PQC methods are newer and therefore not yet as thoroughly scrutinized, the recommendation is to mix traditional methods, including RSA and elliptic curve based ones, with these new ones, so that if the PQC method is broken, one can still fall back on the traditional ones (and vice-versa, of course).
+
+Although according to official sources both methods remain safe (with large enough keys) at the present (December 2026), the process of changing encryption methods is costly and slow, therefore the recommendation is more a concern for the not too distant future.
+:::
+
 +++
 
 (sec-ec_DSA)=
@@ -1333,7 +1339,8 @@ We can also adapt the [DSA](#sec-dsa) to [use elliptic curves](https://en.wikipe
       - $e \cdot G \in E(\mathbb{F}_p)$,
       - $s_1$ as the $x$-coordinate of $e \cdot G$ (in $\mathbb{F}_p$) reduced modulo $q$,
       - $s_2 = (D + s s_1) \cdot e^{-1}$ in $\mathbb{F}_q$.
-   3) Samantha publishes the digital signature $D^{\mathrm{sig}}= (s_1, s_2)$ (along with $D$).
+   3) If $s_2 = 0$ (in $\mathbb{F}_q$), go back to step 1.
+   4) Samantha publishes the digital signature $D^{\mathrm{sig}}= (s_1, s_2)$ (along with $D$).
 3) **Verification:** To verify that $D$ was signed by Samantha with signature $(s_1, s_2)$:
    1) One computes:
       - $v_1 = D \cdot s_2^{-1}$ (in $\mathbb{F}_q$),
@@ -1366,7 +1373,7 @@ E / \mathbb{F}_p : \; y^2 = x^3 +  32{,}122{,}457 \cdot x + 12{,}623{,}843.
 
 Our previous point $P$ did not have prime order, so we need a new point.  We shall use
 ```{math}
-G = G = E((14600094, 16940532))
+G = (14600094, 16940532)
 ```
 which has order $q = 2{,}388{,}559$.
 
@@ -1485,3 +1492,7 @@ But the point taken has huge coordinates.  See Section 2.4 of [SEC 2: Recommende
 ## Quantum Computers
 
 As with our previous methods, the Elliptic Curve Cryptography and Digital Signatures are not [quantum-safe](https://en.wikipedia.org/wiki/Post-quantum_cryptography), since quantum computers can efficiently compute discrete logs for elliptic curves.
+
+:::{danger} Update
+In late December 2026, some progress has already been made, with the use of AI, to produce attacks on these quantum-safe methods, but so far these attacks do not pose a real threat to these methods.  With either the current (classical) computers or even with considerably more capable quantum computers, the current methods are still considered safe.  (Of course, there is no guarantee that at any point new methods will not come out that would break them.)
+:::

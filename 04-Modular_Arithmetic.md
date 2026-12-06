@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.2
+    jupytext_version: 1.19.6
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  name: sagemath
+  display_name: passagemath 10.8.13
   language: sage
 ---
 

@@ -6,10 +6,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.18.1
+    jupytext_version: 1.19.6
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  name: sagemath
+  display_name: passagemath 10.8.13
   language: sage
 ---
 
@@ -161,6 +161,4 @@ This book was written during a semester in which the [College of Emerging and Co
 
 ## Copyright
 
-This book is protected by United States and International copyright laws.  Reproduction and distribution without the consent of the author is prohibited.  You may contact the author at luis@luisfinotti.org.
-
-Copyright © 2025 Luís R.A. Finotti.  All rights reserved.
+[A Practical and Computational Introduction to Mathematical Cryptography](https://luisfinotti.org/pcimc/) © 2025 by [Luís R. A. Finotti](https://luisfinotti.org/) is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

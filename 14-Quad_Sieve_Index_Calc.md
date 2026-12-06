@@ -5,11 +5,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.18.1
+    jupytext_version: 1.19.6
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  display_name: passagemath 10.8.13
   language: sage
+  name: sagemath
 ---
 
 # Quadratic Sieve and Index Calculus
@@ -724,12 +724,6 @@ Let's take $p=331$ and find a primitive root $g$:
 p = 331
 F = FiniteField(p)
 g = F.primitive_element()
-```
-
-Let's take $h = 200$ (in $\mathbb{F}_{331}$).
-
-```{code-cell} ipython3
-h = F(200)
 ```
 
 First, let's create a list of primes less than $B = 30$:

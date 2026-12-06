@@ -6,11 +6,11 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.3
+    jupytext_version: 1.19.6
 kernelspec:
-  display_name: SageMath 10.7
+  display_name: passagemath 10.8.13
   language: sage
-  name: sage-10.7
+  name: sagemath
 ---
 
 (ch-sqrt_zm)=
@@ -906,7 +906,7 @@ Now we know how to find if $a$ has a square root in $\mathbb{Z}/p\mathbb{Z}$ and
 Let $p$ be an odd prime, $a$ an integer not divisible by $p$, and suppose that there is some integer $b_k$ such that $b_k^2 \equiv a \pmod{p^k}$ for some $k \geq 1$, i.e., $b_k$ is a square root of $a$ modulo $p^k$.  Then let
 ```{math}
 \begin{align*}
-  c_k &= \text{an inverse of $2a_k$ modulo $p^{k+1}$ (an integer)},\\
+  c_k &= \text{an inverse of $2b_k$ modulo $p^{k+1}$ (an integer)},\\
   \Delta_k &= -(b_k^2 - a) \cdot c_k \text{ reduced modulo $p^{k+1}$}, \\
   b_{k+1} &= b_k + \Delta_k.
 \end{align*}
@@ -949,7 +949,7 @@ Then,
   b_{k+1}^2 &= (b_k + \Delta_k)^2 \\
   &= b_k^2 + 2b_k \Delta_k + \Delta_k^2 \\
   &= b_k^2 - 2b_k (b_k^2 - a)c_k + (b_k^2 - a)^2 c_k^2 \\
-  &\equiv b_k^2 - (b_k^2 - a) + (b_k^2 - a)^2 c_k^2  & \text{(since $c_k$ is an inverse of $2a_k$ modulo $p^{k+1}$)}\\
+  &\equiv b_k^2 - (b_k^2 - a) + (b_k^2 - a)^2 c_k^2  & \text{(since $c_k$ is an inverse of $2b_k$ modulo $p^{k+1}$)}\\
   &\equiv a + (b_k^2 - a)^2 c_k^2 \pmod{p^{k+1}}
 \end{align*}
 ```
@@ -986,7 +986,7 @@ Given an odd prime $p$, an integer $a$ not divisible by $p$, a square root of $b
 
 1) For $k$ in $\{2, 3, 4, \ldots, n\}$, we do:
    1) Set $c$ as an inverse of $2b$ modulo $p^k$.
-   2) Set $\Delta$ as the reduction modulo $p^k$ of $c \cdot (b^2 - a)$.
+   2) Set $\Delta$ as the reduction modulo $p^k$ of $c \cdot (a - b^2)$.
    3) Set $b \leftarrow b + \Delta$.
 2) Return $b$.
 :::

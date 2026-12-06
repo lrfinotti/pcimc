@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.17.3
+    jupytext_version: 1.19.6
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  name: sagemath
+  display_name: SageMath 10.9
   language: sage
 ---
 
@@ -330,7 +330,7 @@ B = g^b
 B
 ```
 
-+++ {"user_expressions": [{"expression": "A", "result": {"status": "ok", "data": {"text/plain": "142494"}, "metadata": {}}}, {"expression": "B", "result": {"status": "ok", "data": {"text/plain": "49255"}, "metadata": {}}}]}
++++ {"user_expressions": [{"expression": "A", "result": {"status": "ok", "data": {"text/plain": "371"}, "metadata": {}}}, {"expression": "B", "result": {"status": "ok", "data": {"text/plain": "77005"}, "metadata": {}}}]}
 
 So, now Alice sends Bob $A$, i.e., {eval}`A`, and Bob sends Alice $B$, i.e., {eval}`B`, while keeping $a$ and $b$ for themselves.
 
@@ -386,6 +386,12 @@ But why is the discrete log and Diffie-Hellman problems *believed* to be safe?  
 
 But note that we have no guarantee that some very clever individual will come up with an ingenious solution *tomorrow*.  Or that this individual, or nation, will not be tempted to keep the solution secret for personal, financial, or military gains.  **But basing security of cryptosystems in long standing mathematical problems is the best idea we have so far.**
 
+:::{danger} Update (December 2026)
+With the advent of AI, new attacks on cryptosystems can be generated and tested at an unprecedented pace.  Therefore, the security of our current cryptosystems are unfortunately *considerably* less certain than before.
+
+On the other hand, it *seems* that, at least so far, a substantial amount of computing power is necessary to generate these attacks, which only very large companies and governments can afford.  One can only hope that these entities would divulge the new vulnerabilities, so that alternative methods can be used, before they become available to malicious individuals and entities.
+:::
+
 +++
 
 Also note that if the order of the element $g$ were not prime, then we can compute $|A| = |g^a|$ and if $|A| \neq |g|$, which is possible when $|g|$ is not prime, then by the {prf:ref}`Order of a Power Proposition <pr-order_power>` (from a previous chapter), we know that
@@ -424,7 +430,7 @@ We will now describe the cryptosystem, but observe that, for now, we will assume
 
 1) **Set up:** Choose and publish large prime $p$ and element $g \in \mathbb{F}_p^{\times}$ of large prime order.
 2) **Key Creation:** Alice chooses a *private* key $a \in \{2, 3, \ldots, p-2\}$ and publishes $A = g^a$ (in $\mathbb{F}_p^{\times}$).
-3) **Encryption:** To encrypt the message $m$ (a *number* between $1$ and $p-1$), Bob chooses a *random* *ephemeral* key (i.e., a random key to be discarded after a single use) $k$ in $\mathbb{F}_p^{\times}$, computes $c_1 = g^k$, and $c_2=mA^k$ (both in $\mathbb{F}_p^{\times}$), and sends the pair $(c_1, c_2)$ to Alice.  (This pair is the encrypted message.)
+3) **Encryption:** To encrypt the message $m$ (a *number* between $1$ and $|g|$), Bob chooses a *random* *ephemeral* key (i.e., a random key to be discarded after a single use) $k$ in $\mathbb{F}_p^{\times}$, computes $c_1 = g^k$, and $c_2=mA^k$ (both in $\mathbb{F}_p^{\times}$), and sends the pair $(c_1, c_2)$ to Alice.  (This pair is the encrypted message.)
 4) **Decryption:** To decrypt $(c_1, c_2)$ sent by Bob, Alice, using her private key $a$, computes $(c_1^a)^{-1} \cdot c_2$ (in $\mathbb{F}_p$).  This last expression is equal to the message $m$.
 
 
@@ -562,6 +568,16 @@ None of the *publick-key* encryption methods discussed in this book is quantum-s
 
 Even then, we believe that the ideas introduced here work as a good introduction to the ideas of cryptography in general, independent of the particular methods.
 
+:::{danger} Update
+In late 2026, the [National Security Agency (NSA)](https://www.nsa.gov/) issued a press release to accelerate the transition to [Post-Quantum Cryptography (PQC)](https://en.wikipedia.org/wiki/Post-quantum_cryptography), i.e., cryptosystems that would remain safe after more capable quantum computers are built. This at least partly motivate to advances in AI, which, with enough resources, can generate and test possible attacks in a pace that was until then unimaginable.
+
+Since the new quantum-safe methods are newer and therefore not yet as thoroughly scrutinized, the recommendation is to mix traditional methods, including [RSA Cryptosystem](#sec-rsa) and [elliptic curve based ones](#sec-ec_crypto) (which we will discuss later), with these new ones, so that if the quantum-safe method is broken, one can still fall back on the traditional ones (and vice-versa, of course).
+
+Although according to official sources both methods remain safe (with large enough keys) at the present (December 2026), the process of changing encryption methods is costly and slow, therefore the recommendation is more a concern for the not too distant future.
+
+Also, some progress has already been made, with the use of AI, to produce attacks on these quantum-safe methods, but so far these attacks do not pose a real threat to these methods.  With either the current (classical) computers or even with considerably more capable quantum computers, the current methods are still considered safe.  (Of course, there is no guarantee that at any point new methods will not come out that would break them.)
+:::
+
 +++
 
 ## Encrypting Text and Large Numbers
@@ -624,12 +640,20 @@ Remember that Python/Sage has functions for conversions:
 As an example, say you want to convert the text `cat` to a number to encode.  Each character in a number between $0$ and $127$, as we can see from the table.  We have:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 ord('c'), ord('a'), ord('t')
 ```
 
 We now need to put these individual numbers together into a single number *in a unique and reversible way*.  One idea is to use the numbers obtained to build a number in base $128$:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 m = 99 + 97 * 128 + 116 * 128^2
 m
 ```
@@ -639,6 +663,10 @@ We can then use ElGamal (or another cryptosystem) to encode this number!
 Now when Alice decodes the encoded number, she will get this $m$ back and needs to recover the text from it.  For that, she looks at its digits in base $128$, and use these digits to get the characters back:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 v = 1913059.digits(base=128)
 v
 ```
@@ -646,6 +674,10 @@ v
 Then, she converts the "digits" (numbers between $0$ and $127$) back to characters using `chr`:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 chr(99) + chr(97) + chr(116)
 ```
 
@@ -684,6 +716,10 @@ Now, let's write these conversions as functions.  We will have a parameter `smal
 Now, let's make these into functions:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 def string2number(string, small=True):
     """
     Converts a string to its numerical representation in either base 26 (lowercase letters only) or
@@ -723,6 +759,10 @@ def string2number(string, small=True):
 Now decoding:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 def number2string(number, small=True):
     """
     Converts a number to its string representation in either base 26 (lowercase letters only) or
@@ -749,12 +789,20 @@ def number2string(number, small=True):
 So, if we want to convert "Luis is the best professor ever!", we do:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 string2number("Luis is the best professor ever!")
 ```
 
 To recover the original:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 number2string(4069000240540552872126375355100619523)
 ```
 
@@ -778,6 +826,10 @@ For instance, let's say that we want to encrypt `Luis is the best professor ever
 So if were working modulo this $p$, the numerical value would be changed when reducing modulo $p$:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 p = 24778948499
 n = string2number("Luis is the best professor ever!")
 print(f"The original number is {n}, but modulo p it is {n % p}.")
@@ -786,6 +838,10 @@ print(f"The original number is {n}, but modulo p it is {n % p}.")
 In $\mathbb{F}_p$ the original number would be lost, and we would only have its reduction.  But decoding this reduction gives us gibberish:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 number2string(n % p)
 ```
 
@@ -794,6 +850,10 @@ How do we fix this issue when the number we are trying to encrypt is larger than
 We do that by writing the number in the base $m$, where $m$ is the modulus!
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 v = n.digits(base=p)
 v
 ```
@@ -809,6 +869,10 @@ res, number2string(res)
 Or, computing consecutive powers more efficiently:
 
 ```{code-cell} ipython3
+---
+jupyter:
+  outputs_hidden: false
+---
 base = p
 res = 0
 factor = 1

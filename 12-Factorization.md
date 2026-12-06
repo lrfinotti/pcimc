@@ -5,10 +5,10 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.18.1
+    jupytext_version: 1.19.6
 kernelspec:
-  name: sage-10.7
-  display_name: SageMath 10.7
+  name: sagemath
+  display_name: passagemath 10.8.13
   language: sage
 ---
 
@@ -488,24 +488,9 @@ N = a^2 - b^2 = (a-b)(a+b).
 ```
 If $a > b + 1$, then $a - b$ is a proper factor!
 
-We already know that $a > b$, so $a \geq b+1$, but in fact we *cannot* have that $a = b + 1$, as in that case we must have that
-```{math}
-\begin{align*}
-a - b &= 1, \\
-a + b &= N.
-\end{align*}
-```
-Solving this system we get $a = (N+1)/2$ and $b=(N-1)/2$.  But this then implies that
-```{math}
-N = (a-b)(a+b) = \frac{N^2 - 1}{4} \quad \Longrightarrow  N^2 - 4N - 1 = 0.
-```
-Using the quadratic formula, this means that
-```{math}
-N = \frac{4 \pm \sqrt{20}}{2} = 2 \pm \sqrt{5},
-```
-which is *not an integer*.  Therefore, we must have that $a > b+1$, and $a-b$ would indeed be a proper factor.
+We already know that $a > b$, so $a \geq b+1$, and if we had $a = b + 1$, that would mean that $N + b^2 = (b + 1)^2$, which would mean that $b = (N-1)/2$.  So, as long as $b \neq (N-1)/2$, if $N^2 + b^2 = a^2$, we have $a - b$ is a proper factor.
 
-Thus, we can try to take some random values for $b$ and then check if $N + b^2$ is a perfect square.  (But how does one check if an integer is a perfect square efficiently?)  Unfortunately this method takes too long for large $N$.
+Thus, we can try to take some random values for $b$ (avoiding $b = (N-1)/2$) and then check if $N + b^2$ is a perfect square.  (But how does one check if an integer is a perfect square efficiently?)  Unfortunately this method takes too long for large $N$.
 
 But here is an idea that can help: choose random $b$ and $k$ and see if $kN + b^2$ is a perfect square (again, one might wonder how to do that), i.e., $kN + b^2 = a^2$, for some integer $a$.  This means that $kN = a^2 - b^2 = (a-b)(a+b)$.  *Often*, either $a-b$ or $a+b$ contains some factor of $N$, and so we compute $\gcd(N, a - b)$ and $\gcd(N, a + b)$, hoping to find a proper factor.
 
