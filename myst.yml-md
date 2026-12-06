@@ -1,0 +1,36 @@
+version: 1
+project:
+  title: A Practical and Computational Introduction to Mathematical Cryptography
+  authors:
+    - name: Luís Finotti
+  copyright: '2025'
+  bibliography:
+    - ref.bib
+  toc:
+    - file: 00-Intro.md
+    - title: Chapters
+      children:
+        - file: 01-WhatIsCrypto.md
+        - file: 02-Python.md
+        - file: 03-Number_Theory.md
+        - file: 04-Modular_Arithmetic.md
+        - file: 05-Powers.md
+        - file: 06-DH_and_ElGamal.md
+        - file: 07-Computing_DL.md
+        - file: 08-CRT_Bezout.md
+        - file: 09-Improving_DL.md
+        - file: 10-RSA.md
+        - file: 11-Primality.md
+        - file: 12-Factorization.md
+        - file: 13-Square_Roots.md
+        - file: 14-Quad_Sieve_Index_Calc.md
+        - file: 15-Digital_Signatures.md
+        - file: 16-Elliptic_Curves.md
+        - file: 17-AES.md
+    - title: Endmatter
+      children:
+        - file: 18-Homework.md
+site:
+  options:
+    folders: true
+  template: book-theme
