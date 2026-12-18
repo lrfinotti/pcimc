@@ -25,6 +25,7 @@ kernelspec:
 *Congruences* are very important in Number Theory in general, and will play a big role in many of our applications in cryptography.
 
 :::{prf:definition}
+:label: def-ch4-1
 Let $a$, $b$, and $m$ be integers, with $m > 1$.  We say that $a$ is *congruent* to $b$ *modulo* $m$ if $m \mid (a - b)$.  We can denote it by:
 ```{math}
 a \equiv b \pmod{m}.
@@ -58,6 +59,7 @@ So, *no*!
 Here are some important remarks about congruences:
 
 :::{prf:remark}
+:label: rem-ch4-1
 :nonumber:
 
 1) We have that $a \equiv b \pmod{m}$ if, and only if, we have that $a = b + km$ for some integer $k$.
@@ -131,6 +133,7 @@ So, "$\equiv$" is *similar* to "$=$" in computations.  In congruences with sums,
 +++
 
 :::{prf:example}
+:label: ex-ch4-1
 
 What is the remainder of
 ```{math}
@@ -194,6 +197,7 @@ So, the remainder is $3$!
 +++
 
 :::{prf:example}
+:label: ex-ch4-2
 
 What is the remainder of $13^{1{,}000{,}000{,}000}$ when divided by $7$?
 :::
@@ -337,6 +341,7 @@ But the only positive integer that divides $1$ is $1$ itself, so, $1 = d = \gcd(
 As we can see above, we know how to compute inverses!  We just use the {prf:ref}`Extended Euclidean Algorithm <al-eea>`!
 
 :::{prf:example}
+:label: ex-ch4-3
 :nonumber:
 
 Is $35$ invertible modulo $131$?  If so, find its inverse.
@@ -364,6 +369,7 @@ The GCD (first output) is $1$, so it *is* invertible.  It also tells us that
 +++
 
 :::{prf:definition} Integers Modulo $m$
+:label: def-integers_mod_m
 Given an integer $m > 1$, we can create a new set:
 ```{math}
 \mathbb{Z} / m\mathbb{Z} = \{0, 1, 2, \ldots, (m-1)\}

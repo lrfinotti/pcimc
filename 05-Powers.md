@@ -288,6 +288,7 @@ Let's do a concrete example, with the help of Sage.
 +++
 
 ```{prf:example}
+:label: ex-ch5-1
 Compute $11^{156}$ in $\mathbb{Z}/1237\mathbb{Z}$.
 ```
 
@@ -481,6 +482,7 @@ We also define $\varphi(1)$ as $1$.  This function is called the *Euler $\varphi
 :::
 
 :::{prf:example}
+:label: ex-ch5-2
 :nonumber:
 
 1) Since $(\mathbb{Z}/5\mathbb{Z})^{\times} = \{1, 2, 3, 4\}$, then $\varphi(5) = 4$.
@@ -514,6 +516,7 @@ be its prime decomposition.  Then
 
 
 :::{prf:example}
+:label: ex-ch5-3
 :nonumber:
 
 1) Since $5$ is prime, then $\varphi(5) = (5 - 1) \cdot 5^{1-1}  = 4$.
@@ -646,6 +649,7 @@ This follows from Euler's Theorem since, when $p$ is prime, we have that  $\varp
 Let's apply these ideas in an example.
 
 :::{prf:example}
+:label: ex-ch5-4
 :nonumber:
 
 What is the remainder of $100324^{657483384}$ when divided by $15$?

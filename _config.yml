@@ -24,8 +24,14 @@ sphinx:
   config:
     mathjax_path: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
     bibtex_reference_style: author_year
+    # hover previews (sphinx-tippy): internal references only
+    tippy_enable_mathjax: true          # render math inside the previews
+    tippy_enable_wikitips: false        # no Wikipedia previews
+    tippy_enable_doitips: false         # no DOI previews
+    tippy_anchor_parent_selector: "article.bd-article"  # only links in the page body
   extra_extensions:
     - sphinx_proof
+    - sphinx_tippy
 
 # parse:
 #   myst_enable_extensions:

@@ -425,6 +425,7 @@ For instance, for $N = 10^{12}$, the probability would be about $3.62\%$.  Also,
 
 
 :::{prf:example} Number of Primes between $9 \cdot 10^5$ and $10^6$
+:label: ex-num_primes_range
 
 
 Estimate the number of primes between $9 \cdot 10^5$ and $10^6$.

@@ -86,6 +86,7 @@ So, $b$ goes into $a$ exactly $q$ times, with a left-over of $r$.
 +++
 
 :::{prf:example}  Long Division
+:label: ex-long_division
 :nonumber:
 
 What are the quotient and remainder of $182$ when divided by $37$?
@@ -267,6 +268,7 @@ Note that `for`-loops in Python/Sage can have an `else` statement.  It runs when
 +++
 
 :::{prf:definition} Divisibility
+:label: def-divisibility
 
 We say that $b$ *divides* $a$ if the remainder of the long division of $a$ by $b$ is zero, or, equivalently, if there is an integer $q$ such that $a = bq$.
 
@@ -295,6 +297,7 @@ If we only want to test for divisibility, we can simply use `a % b` in Sage/Pyth
 +++
 
 :::{prf:definition} Prime and Composite
+:label: def-prime_composite
 :nonumber:
 
 A positive integer $p$ is *prime* if it is not $1$ and its only positive divisors are $1$ and $p$ itself.  Integers greater than $1$ that are not prime are called *composite*.
@@ -658,6 +661,7 @@ Given two integers $a$, $b$, the *greatest common divisor (GCD)* of $a$ and $b$,
 :::
 
 :::{prf:definition} Relatively Prime
+:label: def-rel_prime
 :nonumber:
 
 We say that two integers are *relatively prime* if their GCD is $1$.
@@ -721,6 +725,7 @@ We have the following:
 
 
 :::{prf:theorem}
+:label: th-ch3-1
 We have that $d$ divides both $a$ and $b$ *if, and only if*, $d$ also divides both $a$ and $b - a$.  This implies that
 ```{math}
 \{\text{common divisors of $a$ and $b$}\} = \{\text{common divisors of $a$ and $b - a$}\},
@@ -1901,6 +1906,7 @@ Two primes are called *twin primes* if they differ by $2$.  This means that, apa
 For example, $11$ and $13$ are twin primes, and $101$ and $103$ are as well.
 
 :::{prf:conjecture} Twin Primes Conjecture
+:label: conj-twin_primes
 
 There are infinitely many pairs of twin primes.  In other words, given any integer $N$ (no matter how large), there is a prime $p \geq N$ such that $p + 2$ is also prime.
 :::
