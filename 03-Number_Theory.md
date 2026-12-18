@@ -1576,6 +1576,7 @@ else:  # no break
     print("It seems to work!")
 ```
 
+(sec-specific-solution)=
 ### Finding a Specific Solution
 
 +++
