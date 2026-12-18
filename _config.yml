@@ -5,6 +5,14 @@ copyright: "2025"
 execute:
   execute_notebooks: force
 
+# Build from the .ipynb files only: the paired .md/.sage files (jupytext) and
+# README.md would otherwise be picked up as duplicate/extra documents.
+exclude_patterns:
+  - _build
+  - "*.md"
+  - "*.sage"
+  - "**.ipynb_checkpoints"
+
 # repository:
 #   url: https://github.com/lrfinotti/cybr201_book
 
